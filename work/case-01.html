@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gueswi — Erismar Pimentel</title>
+  <meta name="description" content="Case study: Diseñando la experiencia de un inbox omnicanal para equipos de venta y soporte. Gueswi — Erismar Pimentel." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+
+  <style>
+    /* ── Case study specific ── */
+
+    .cs-section {
+      padding: var(--sp-16) 0;
+      border-top: 0.5px solid var(--ep-border);
+    }
+
+    .cs-section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ep-accent);
+      margin-bottom: var(--sp-4);
+      display: block;
+    }
+
+    .cs-section-title {
+      font-family: var(--f-display);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ep-text);
+      margin-bottom: var(--sp-6);
+      line-height: 1.25;
+    }
+
+    .cs-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ep-text2);
+      max-width: 680px;
+    }
+    .cs-body p + p { margin-top: var(--sp-5); }
+
+    /* Browser frame mockup */
+    .browser-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 0.5px solid var(--ep-border2);
+      background: var(--ep-surface);
+    }
+    .browser-bar {
+      height: 36px;
+      background: var(--ep-surface2);
+      border-bottom: 0.5px solid var(--ep-border);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--sp-4);
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ep-border2);
+    }
+    .browser-dot:nth-child(1) { background: #FF5F57; }
+    .browser-dot:nth-child(2) { background: #FEBC2E; }
+    .browser-dot:nth-child(3) { background: #28C840; }
+    .browser-url {
+      flex: 1;
+      height: 20px;
+      background: var(--ep-bg);
+      border-radius: var(--r-full);
+      margin: 0 var(--sp-4);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--sp-3);
+    }
+    .browser-url-text {
+      font-size: 10px;
+      color: var(--ep-text3);
+      font-family: var(--f-sans);
+    }
+    .browser-screen {
+      overflow: hidden;
+    }
+    .browser-screen img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Insight cards */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .insight-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .insight-number {
+      font-family: var(--f-display);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--ep-accent);
+      line-height: 1;
+    }
+    .insight-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ep-text);
+    }
+    .insight-desc {
+      font-size: 13px;
+      color: var(--ep-text2);
+      line-height: 1.6;
+    }
+
+    /* Quote callout */
+    .cs-quote {
+      border-left: 2px solid var(--ep-accent);
+      padding: var(--sp-5) var(--sp-6);
+      margin: var(--sp-8) 0;
+      background: var(--ep-accent-light);
+      border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    }
+    .cs-quote p {
+      font-family: var(--f-display);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ep-text);
+      line-height: 1.5;
+    }
+    .cs-quote cite {
+      display: block;
+      font-size: 12px;
+      color: var(--ep-text2);
+      margin-top: var(--sp-3);
+      font-style: normal;
+    }
+
+    /* Research stats row */
+    .research-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+      padding: var(--sp-8);
+      background: var(--ep-text);
+      border-radius: var(--r-xl);
+    }
+    .research-stat {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .research-stat-value {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--ep-bg);
+    }
+    .research-stat-label {
+      font-size: 11px;
+      color: rgba(248,246,241,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* Process phases */
+    .process-phases {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+      position: relative;
+    }
+    .phase-card {
+      padding: var(--sp-5);
+      border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border);
+      background: var(--ep-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .phase-card.active {
+      border-color: var(--ep-accent);
+      background: var(--ep-accent-light);
+    }
+    .phase-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ep-tag-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ep-text2);
+      font-size: 16px;
+    }
+    .phase-card.active .phase-icon {
+      background: var(--ep-accent);
+      color: white;
+    }
+    .phase-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ep-text);
+    }
+    .phase-desc {
+      font-size: 12px;
+      color: var(--ep-text2);
+      line-height: 1.5;
+    }
+    .phase-diamond-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ep-text3);
+      margin-bottom: var(--sp-3);
+      margin-top: var(--sp-6);
+    }
+    .phase-diamond-label:first-child { margin-top: 0; }
+
+    /* Feature showcase */
+    .feature-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-10);
+      align-items: center;
+      margin-top: var(--sp-10);
+    }
+    .feature-showcase.reverse { direction: rtl; }
+    .feature-showcase.reverse > * { direction: ltr; }
+    .feature-text { display: flex; flex-direction: column; gap: var(--sp-4); }
+    .feature-title {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ep-text);
+      line-height: 1.3;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: var(--ep-text2);
+      line-height: 1.7;
+    }
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-2);
+      font-size: 13px;
+      color: var(--ep-text2);
+    }
+    .feature-list li i {
+      color: var(--ep-accent);
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Iteration cards */
+    .iteration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .iteration-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .iter-version {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ep-accent);
+    }
+    .iter-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ep-text);
+    }
+    .iter-problem {
+      font-size: 12px;
+      color: var(--ep-text2);
+      padding: var(--sp-3);
+      background: var(--ep-tag-bg);
+      border-radius: var(--r-md);
+      line-height: 1.5;
+    }
+    .iter-arrow {
+      font-size: 16px;
+      color: var(--ep-accent);
+      text-align: center;
+    }
+    .iter-solution {
+      font-size: 12px;
+      color: var(--ep-text);
+      padding: var(--sp-3);
+      background: var(--ep-accent-light);
+      border-radius: var(--r-md);
+      line-height: 1.5;
+    }
+
+    /* Results metrics */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .result-card {
+      padding: var(--sp-6);
+      border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border);
+      background: var(--ep-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .result-card.highlight {
+      background: var(--ep-accent-light);
+      border-color: rgba(200,82,42,0.2);
+    }
+    .result-value {
+      font-family: var(--f-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--ep-text);
+    }
+    .result-card.highlight .result-value { color: var(--ep-accent); }
+    .result-metric { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .result-context { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+
+    /* Context info card */
+    .project-info-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+    }
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+    .info-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ep-accent);
+    }
+    .info-value { font-size: 14px; color: var(--ep-text); }
+
+    @media (max-width: 768px) {
+      .insight-grid { grid-template-columns: 1fr; }
+      .research-stats { grid-template-columns: repeat(2, 1fr); }
+      .process-phases { grid-template-columns: repeat(2, 1fr); }
+      .feature-showcase { grid-template-columns: 1fr; }
+      .feature-showcase.reverse { direction: ltr; }
+      .iteration-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Carousel de pantallas ── */
+    .cs-carousel-section {
+      padding: var(--sp-16) 0 var(--sp-16);
+      background: var(--ep-text);
+      border-top: 0.5px solid var(--ep-border);
+      overflow: hidden;
+    }
+    .cs-carousel-section .cs-section-label { color: rgba(200,82,42,0.9); }
+    .cs-carousel-section .cs-section-title { color: var(--ep-bg); }
+    .cs-carousel-intro {
+      font-size: 14px;
+      color: rgba(248,246,241,0.45);
+      margin-top: var(--sp-2);
+      margin-bottom: var(--sp-10);
+    }
+    .cs-carousel-wrap {
+      position: relative;
+    }
+    .cs-carousel-viewport { overflow: hidden; }
+    .cs-carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .cs-slide {
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cs-slide img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .cs-slide-caption {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.32);
+      text-align: center;
+    }
+    .cs-btn-prev, .cs-btn-next { display: none; }
+    .cs-carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-5);
+      margin-top: 18px;
+      padding: 0 var(--sp-8);
+    }
+    .cs-dots { display: flex; gap: 5px; align-items: center; }
+    .cs-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(248,246,241,0.22);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s;
+    }
+    .cs-dot.active { background: var(--ep-accent); width: 20px; border-radius: 3px; }
+    .cs-counter {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(248,246,241,0.30);
+      min-width: 36px;
+    }
+    @media (max-width: 768px) {
+      .cs-carousel-footer { padding: 0 var(--sp-5); }
+    }
+  </style>
+
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Erismar Pimentel — inicio">
+        Erismar<span class="dot">.</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html#work" class="nav-link active" data-i18n="nav-work">Work</a>
+        <a href="../index.html#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="../about.html" class="nav-link" data-i18n="nav-about">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+        <a href="../index.html#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── CASE HERO ── -->
+    <section class="case-hero" aria-labelledby="case-heading">
+      <div class="container">
+        <a href="../index.html#work" class="case-back">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i>
+          Back to work
+        </a>
+
+        <div class="case-meta">
+          <span class="tag accent">Gueswi</span>
+          <span class="tag">UX/UI Design</span>
+          <span class="tag">Omnichannel</span>
+          <span class="tag">SaaS</span>
+          <span class="tag">AI</span>
+        </div>
+
+        <h1 id="case-heading" class="case-title">
+          De 6 apps a una sola — diseñando el inbox omnicanal para equipos de venta y soporte
+        </h1>
+        <p class="case-summary">
+          Los equipos de Gueswi gestionaban WhatsApp, email, Instagram y más desde aplicaciones separadas. El contexto se perdía, los mensajes se caían. Lideré el diseño UX/UI completo de la plataforma — desde el primer sketch hasta el handoff a desarrollo.
+        </p>
+
+        <!-- KPIs strip -->
+        <div style="display: flex; gap: var(--sp-8); margin-top: var(--sp-10); flex-wrap: wrap; padding-top: var(--sp-8); border-top: 0.5px solid var(--ep-border);">
+          <div class="metric-item">
+            <span class="metric-value">−62%</span>
+            <span class="metric-label">Tiempo de primera respuesta</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">+35%</span>
+            <span class="metric-label">CSAT del cliente</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">+68%</span>
+            <span class="metric-label">Productividad por agente</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">4 meses</span>
+            <span class="metric-label">De research a launch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CAROUSEL DE PANTALLAS ── -->
+    <div class="cs-carousel-section">
+      <div class="container">
+        <span class="cs-section-label">Product screens</span>
+        <h2 class="cs-section-title">El producto en detalle</h2>
+        <p class="cs-carousel-intro">Inbox, CRM, Pipeline, Analytics e IA — el sistema completo en 11 pantallas.</p>
+      </div>
+      <div class="cs-carousel-wrap">
+        <div class="cs-carousel-viewport">
+          <div class="cs-carousel-track" id="csTrack">
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s01.png" alt="Landing page de Gueswi" />
+              <span class="cs-slide-caption">Landing page</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s03.png" alt="Inbox — vista de conversación" />
+              <span class="cs-slide-caption">Inbox — conversación activa</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s02.png" alt="Contactos" />
+              <span class="cs-slide-caption">Contactos</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s06.png" alt="Pipeline — vista kanban" />
+              <span class="cs-slide-caption">Pipeline kanban</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s07.png" alt="Pipeline — métricas" />
+              <span class="cs-slide-caption">Pipeline — métricas</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s08.png" alt="CRM — cuentas" />
+              <span class="cs-slide-caption">CRM — cuentas</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s09.png" alt="Analytics" />
+              <span class="cs-slide-caption">Analytics</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s10.png" alt="IA — configuración de agente" />
+              <span class="cs-slide-caption">IA — configuración de agente</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s04.png" alt="Reuniones — agenda" />
+              <span class="cs-slide-caption">Reuniones — agenda</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s05.png" alt="Reuniones — link de calendario" />
+              <span class="cs-slide-caption">Reuniones — link de calendario</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/gueswi-s11.png" alt="Contactos — vista completa" />
+              <span class="cs-slide-caption">Contactos — vista completa</span>
+            </div>
+          </div>
+        </div>
+        <button class="cs-btn-prev" id="csPrev" aria-label="Pantalla anterior"><i class="ti ti-chevron-left"></i></button>
+        <button class="cs-btn-next" id="csNext" aria-label="Pantalla siguiente"><i class="ti ti-chevron-right"></i></button>
+      </div>
+      <div class="cs-carousel-footer">
+        <div class="cs-dots" id="csDots"></div>
+        <span class="cs-counter" id="csCounter">1 / 11</span>
+      </div>
+    </div>
+
+    <!-- ── CONTEXT ── -->
+    <div class="container">
+      <div class="cs-section">
+        <div style="display: grid; grid-template-columns: 1fr 320px; gap: var(--sp-16); align-items: start;">
+
+          <div>
+            <span class="cs-section-label">Contexto</span>
+            <h2 class="cs-section-title">Qué es Gueswi y cuál era el problema</h2>
+            <div class="cs-body">
+              <p>
+                Gueswi es una plataforma SaaS latinoamericana que unifica todos los canales de comunicación de una empresa — WhatsApp Business, Gmail, Instagram DMs, Telegram, TikTok, Live Chat y más — en un único inbox inteligente, con IA integrada para asistir a los equipos en tiempo real.
+              </p>
+              <p>
+                Cuando el proyecto inició, los equipos de ventas y soporte usaban entre 4 y 6 aplicaciones diferentes para atender a sus clientes. WhatsApp en el celular, el correo en una pestaña del navegador, Instagram en otra, y el CRM en un tercer lugar. El resultado: mensajes que se respondían tarde, conversaciones que se perdían, y clientes que desaparecían sin que nadie lo notara.
+              </p>
+              <p>
+                El reto era claro — pero diseñarlo sin que se sintiera como otra herramienta más que aprender era el verdadero desafío.
+              </p>
+            </div>
+
+            <div class="cs-quote">
+              <p>"Cambiar de pestaña 30 veces al día me hace perder el hilo de todo. Al final del día no sé ni qué conversaciones quedaron sin responder."</p>
+              <cite>— Agente de soporte, entrevista de research</cite>
+            </div>
+          </div>
+
+          <!-- Project info card -->
+          <div class="project-info-card" style="position: sticky; top: 72px;">
+            <div class="info-row">
+              <span class="info-label">Empresa</span>
+              <span class="info-value">Gueswi</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Rol</span>
+              <span class="info-value">Lead UX/UI Designer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Timeline</span>
+              <span class="info-value">4 meses (2024)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Proceso</span>
+              <span class="info-value">Doble Diamante</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Herramientas</span>
+              <span class="info-value">Figma · FigJam · Notion · Maze</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Entregables</span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2);">
+                <span class="tag">Research report</span>
+                <span class="tag">User journeys</span>
+                <span class="tag">Wireframes</span>
+                <span class="tag">Prototipo HI-FI</span>
+                <span class="tag">Design system</span>
+                <span class="tag">Handoff specs</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESEARCH ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Investigación</span>
+        <h2 class="cs-section-title">Entender antes de diseñar</h2>
+        <div class="cs-body">
+          <p>
+            Antes de abrir Figma, pasé tres semanas en campo. Entrevisté a dueños de negocio, agentes de soporte y supervisores de equipos de venta. Observé cómo trabajaban en su entorno real — no en un laboratorio. Analicé los flujos de comunicación de 5 empresas distintas y desmenucé 6 herramientas competidoras.
+          </p>
+          <p>
+            El objetivo era entender no solo el problema técnico, sino el problema humano: qué genera ansiedad en un agente cuando llega un mensaje, qué necesita saber un supervisor para gestionar su equipo, y qué hace que alguien confíe o no confíe en una herramienta de IA.
+          </p>
+        </div>
+
+        <!-- Research methods -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); margin-top: var(--sp-8);">
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-message-circle" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">Entrevistas en profundidad</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">12 sesiones con agentes, supervisores y dueños de negocio de 4 industrias distintas.</div>
+          </div>
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-eye" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">Sesiones de shadowing</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">5 equipos observados en su flujo real de trabajo durante media jornada cada uno.</div>
+          </div>
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-chart-bar" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">Análisis competitivo</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">Evaluación heurística de 6 herramientas: Intercom, Zendesk, Freshchat, Tidio, HubSpot y Chatwoot.</div>
+          </div>
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-forms" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">Survey cuantitativo</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">84 respuestas de equipos de ventas y soporte de PYMEs latinoamericanas.</div>
+          </div>
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-activity" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">Análisis de datos beta</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">Revisión del comportamiento de 200+ usuarios de la versión beta: rutas, drop-offs y errores frecuentes.</div>
+          </div>
+          <div style="padding: var(--sp-5); background: var(--ep-surface); border: 0.5px solid var(--ep-border); border-radius: var(--r-xl);">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--ep-accent-light); display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-3);">
+              <i class="ti ti-map" style="color: var(--ep-accent); font-size: 17px;"></i>
+            </div>
+            <div style="font-size: 14px; font-weight: 500; color: var(--ep-text); margin-bottom: var(--sp-2);">User journey mapping</div>
+            <div style="font-size: 13px; color: var(--ep-text2); line-height: 1.5;">Mapas de experiencia para 3 perfiles: agente de soporte, agente de ventas y supervisor de equipo.</div>
+          </div>
+        </div>
+
+        <!-- Research stats -->
+        <div class="research-stats">
+          <div class="research-stat">
+            <span class="research-stat-value">12</span>
+            <span class="research-stat-label">Entrevistas</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">84</span>
+            <span class="research-stat-label">Respuestas survey</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">6</span>
+            <span class="research-stat-label">Competidores analizados</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">200+</span>
+            <span class="research-stat-label">Usuarios beta revisados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KEY INSIGHTS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Hallazgos</span>
+        <h2 class="cs-section-title">Los 4 insights que guiaron todo</h2>
+        <p style="font-size: 15px; color: var(--ep-text2); max-width: 600px; line-height: 1.7;">
+          De semanas de investigación emergieron patrones claros. Estos cuatro hallazgos definieron cada decisión de diseño posterior.
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <span class="insight-number">01</span>
+            <span class="insight-title">"No sé quién me está escribiendo"</span>
+            <p class="insight-desc">
+              El 78% de los agentes entrevistados respondían mensajes sin contexto previo del cliente. Cada conversación empezaba desde cero. La falta de historial unificado generaba respuestas genéricas y clientes que se sentían ignorados.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">02</span>
+            <span class="insight-title">El cambio de contexto es el enemigo</span>
+            <p class="insight-desc">
+              En promedio, los agentes cambiaban de aplicación 28 veces por hora. Cada cambio de contexto costaba entre 2 y 5 minutos de reorientación. El inbox fragmentado no era ineficiente — era agotador.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">03</span>
+            <span class="insight-title">Los supervisores vuelan a ciegas</span>
+            <p class="insight-desc">
+              Sin métricas en tiempo real, los líderes de equipo no sabían si su equipo estaba saturado hasta que un cliente se quejaba. La visibilidad operacional era casi nula en las herramientas actuales.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">04</span>
+            <span class="insight-title">La IA genera desconfianza si no tiene contexto</span>
+            <p class="insight-desc">
+              Los agentes que habían probado asistentes de IA en otros tools reportaban respuestas genéricas que los dejaban mal con los clientes. La IA solo sería útil si entendía el negocio y el historial del cliente — no solo el mensaje puntual.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROCESS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Proceso de diseño</span>
+        <h2 class="cs-section-title">Doble Diamante — divergir para converger</h2>
+        <p style="font-size: 15px; color: var(--ep-text2); max-width: 600px; line-height: 1.7; margin-bottom: var(--sp-4);">
+          Apliqué el framework del Doble Diamante para asegurar que estábamos resolviendo el problema correcto antes de diseñar la solución correcta.
+        </p>
+
+        <p class="phase-diamond-label">Diamante 1 — Descubrir el problema correcto</p>
+        <div class="process-phases">
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-eye"></i></div>
+            <span class="phase-name">Discover</span>
+            <p class="phase-desc">Shadowing, entrevistas y análisis de datos de la versión beta para entender el comportamiento real.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-chart-dots"></i></div>
+            <span class="phase-name">Empathize</span>
+            <p class="phase-desc">User journey maps para agente, supervisor y dueño. Identificación de momentos de frustración y oportunidad.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-target"></i></div>
+            <span class="phase-name">Define</span>
+            <p class="phase-desc">Problem statement: "Los equipos pierden oportunidades porque no pueden mantener el contexto de sus clientes cuando los canales están fragmentados."</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-bulb"></i></div>
+            <span class="phase-name">Ideate</span>
+            <p class="phase-desc">Crazy 8s y sesiones de brainstorming con el equipo de producto. 40+ ideas → 8 conceptos → 3 direcciones viables.</p>
+          </div>
+        </div>
+
+        <p class="phase-diamond-label">Diamante 2 — Ejecutar la solución correcta</p>
+        <div class="process-phases">
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-layout"></i></div>
+            <span class="phase-name">Prototype</span>
+            <p class="phase-desc">Wireframes de baja fidelidad en FigJam → prototipo navegable en Figma con flujos completos del inbox y onboarding.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-users"></i></div>
+            <span class="phase-name">Test</span>
+            <p class="phase-desc">3 rondas de usability testing con 5 usuarios cada una. Maze para pruebas remotas. Iteración entre rondas.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-palette"></i></div>
+            <span class="phase-name">Design</span>
+            <p class="phase-desc">UI final en Figma. Sistema de diseño documentado con tokens, componentes y estados. Design language del producto.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-rocket"></i></div>
+            <span class="phase-name">Deliver</span>
+            <p class="phase-desc">Handoff completo a desarrollo con especificaciones, assets y documentación de comportamientos por componente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION FEATURE 1: Unified Inbox ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Inbox unificado</span>
+        <h2 class="cs-section-title">Un solo lugar para todas las conversaciones</h2>
+
+        <div class="feature-text" style="max-width: 700px;">
+          <h3 class="feature-title">Chats, emails y conversaciones en un solo hilo por cliente</h3>
+          <p class="feature-desc">
+            El inbox unificado agrupa todas las conversaciones de un mismo cliente — independientemente del canal — en un único hilo cronológico. El agente llega con contexto. Sabe quién es el cliente, qué compró, cuándo escribió antes, y por qué canal.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Vista unificada de todos los canales en tiempo real</li>
+            <li><i class="ti ti-check"></i> Historial completo del cliente en el panel lateral</li>
+            <li><i class="ti ti-check"></i> Asignación automática de conversaciones por reglas</li>
+            <li><i class="ti ti-check"></i> Estados de conversación: pendiente, en curso, resuelto</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION FEATURE 2: Channels ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Integración de canales</span>
+        <h2 class="cs-section-title">Conectar sin fricciones</h2>
+
+        <div class="feature-text" style="max-width: 700px;">
+          <h3 class="feature-title">Todos los canales, una sola bandeja inteligente</h3>
+          <p class="feature-desc">
+            Diseñé el flujo de conexión de canales para que fuera posible en menos de 3 minutos, sin soporte técnico. WhatsApp Business, Gmail, Instagram, Telegram, TikTok, Live Chat y más — cada uno con un flujo de autenticación guiado y estado de conexión visible en todo momento.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Onboarding guiado por canal con menos de 5 pasos</li>
+            <li><i class="ti ti-check"></i> Estado de sincronización en tiempo real por canal</li>
+            <li><i class="ti ti-check"></i> Alertas proactivas cuando un canal pierde la conexión</li>
+            <li><i class="ti ti-check"></i> Filtros por canal en el inbox para visión granular</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION FEATURE 3: AI ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — IA integrada</span>
+        <h2 class="cs-section-title">El compañero de IA que no te deja en ridículo</h2>
+
+        <div class="feature-text" style="max-width: 700px;">
+          <h3 class="feature-title">IA que conoce el negocio, al cliente, y el contexto</h3>
+          <p class="feature-desc">
+            El mayor reto de diseño no fue la interfaz — fue la confianza. Los agentes habían sido quemados por IAs genéricas. La solución: integrar la IA de manera sutil en el flujo de respuesta, con sugerencias contextuales basadas en el historial del cliente y el tono del negocio.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Sugerencias de respuesta inline en el editor, no como popup</li>
+            <li><i class="ti ti-check"></i> IA entrenada con el catálogo y FAQ del negocio</li>
+            <li><i class="ti ti-check"></i> Resumen automático del historial del cliente al abrir conversación</li>
+            <li><i class="ti ti-check"></i> Detección de intención y enrutamiento inteligente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ITERACIONES ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Iteraciones</span>
+        <h2 class="cs-section-title">Las decisiones que más costaron</h2>
+        <p style="font-size: 15px; color: var(--ep-text2); max-width: 600px; line-height: 1.7;">
+          En 3 rondas de usability testing con 15 usuarios en total, salieron problemas que no habíamos anticipado. Estas fueron las iteraciones más significativas.
+        </p>
+
+        <div class="iteration-grid">
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 01 — Layout del inbox</span>
+            <span class="iter-title">El panel lateral era invisible</span>
+            <p class="iter-problem">
+              V1 tenía 3 columnas: lista de conversaciones · chat · info del cliente. En testing, el panel de información del cliente fue ignorado en el 82% de las tareas. Los usuarios no miraban a la derecha.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: el panel de cliente pasó a ser colapsable y se abrió el espacio del chat. La información crítica se llevó al header de la conversación. Resultado: uso del panel de cliente aumentó al 61%.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 02 — IA assistant</span>
+            <span class="iter-title">El botón flotante no lo descubría nadie</span>
+            <p class="iter-problem">
+              V1 presentaba el asistente de IA como un botón flotante en la esquina inferior derecha del chat. En testing, solo 2 de 15 usuarios lo encontraron sin indicación. Tasa de adopción: 13%.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: la IA se integró directamente en el editor de texto como sugerencias inline con un ícono discreto. Adopción en testing saltó al 74%. La IA dejó de ser un feature y pasó a ser parte del flujo.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 03 — Asignación de conversaciones</span>
+            <span class="iter-title">Lo manual no escalaba</span>
+            <p class="iter-problem">
+              V1 requería que un supervisor asignara manualmente cada conversación entrante al agente correspondiente. En equipos de 5+ personas, esto creaba un cuello de botella y retrasos de hasta 4 minutos.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: routing inteligente con reglas configurables (por canal, por carga del agente, por palabra clave). La asignación automática se activó por defecto. El supervisor mantiene control sin ser el cuello de botella.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESULTADOS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Resultados e impacto</span>
+        <h2 class="cs-section-title">Números que validan las decisiones</h2>
+        <p style="font-size: 15px; color: var(--ep-text2); max-width: 600px; line-height: 1.7;">
+          Medidos a los 60 días del lanzamiento, comparando con los benchmarks de la versión beta anterior.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card highlight">
+            <div class="result-value">−62%</div>
+            <div class="result-metric">Tiempo de primera respuesta</div>
+            <div class="result-context">De 8.2 min promedio a 3.1 min. El inbox unificado eliminó el tiempo de búsqueda y cambio de contexto.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">+35%</div>
+            <div class="result-metric">CSAT del cliente</div>
+            <div class="result-context">De 3.4 a 4.6 sobre 5 en las encuestas de satisfacción post-conversación.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">+68%</div>
+            <div class="result-metric">Productividad por agente</div>
+            <div class="result-context">Conversaciones atendidas por agente por día, sin aumentar el equipo.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">74%</div>
+            <div class="result-metric">Adopción activa de IA</div>
+            <div class="result-context">De agentes que usan el asistente en su primera semana. Vs. 13% en la versión anterior.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">−54%</div>
+            <div class="result-metric">Conversaciones abandonadas</div>
+            <div class="result-context">Mensajes que quedaban sin respuesta por más de 24 horas. El routing inteligente fue clave.</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="result-value">89%</div>
+            <div class="result-metric">Onboarding completado</div>
+            <div class="result-context">Equipos nuevos activos y operando en menos de 48 horas. El flujo de conexión de canales fue rediseñado 3 veces hasta llegar a este número.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEARNINGS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Aprendizajes</span>
+        <h2 class="cs-section-title">Lo que me llevé del proyecto</h2>
+        <div class="cs-body">
+          <p>
+            La IA solo tiene valor cuando se integra en el flujo natural de trabajo — no como un feature que hay que descubrir. El mayor desafío de diseño en Gueswi no fue la arquitectura de información ni el layout del inbox. Fue diseñar la confianza: que un agente de soporte confíe en que la IA lo va a hacer quedar bien con su cliente, no al revés.
+          </p>
+          <p>
+            También aprendí que en herramientas B2B, el usuario real y el comprador son personas distintas con necesidades distintas. El dueño del negocio compra por las métricas y el control. El agente usa por la velocidad y la claridad. Diseñar para los dos al mismo tiempo — sin sacrificar ninguno — fue el equilibrio más difícil de encontrar.
+          </p>
+        </div>
+
+        <div class="cs-quote" style="max-width: 600px; margin-top: var(--sp-8);">
+          <p>"Antes usaba 4 aplicaciones distintas. Ahora abro Gueswi y ya. No tengo que pensar dónde está cada conversación."</p>
+          <cite>— Usuario post-lanzamiento, 3 semanas de uso</cite>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Next case -->
+  <section class="case-next-section" aria-label="Siguiente caso de estudio">
+    <div class="container">
+      <div class="next-case-card">
+        <div>
+          <span class="section-label">Next case study</span>
+          <h3 style="font-family: var(--f-display); font-size: 22px; font-weight: 400; color: var(--ep-text); margin-top: var(--sp-2);">
+            Treyboat — De llamadas a clics — marketplace de charter náutico en Miami
+          </h3>
+          <p style="font-size: 13px; color: var(--ep-text2); margin-top: var(--sp-2);">Treyboat</p>
+        </div>
+        <a href="case-02.html" class="btn btn-primary">
+          View case study <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">
+        © 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.
+      </p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="../js/lang.js"></script>
+  <script>
+    (function () {
+      var track = document.getElementById('csTrack');
+      var dotsWrap = document.getElementById('csDots');
+      var counter = document.getElementById('csCounter');
+      var prevBtn = document.getElementById('csPrev');
+      var nextBtn = document.getElementById('csNext');
+      if (!track) return;
+      var slides = track.querySelectorAll('.cs-slide');
+      var total = slides.length;
+      var current = 0;
+
+      function go(n) {
+        current = ((n % total) + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dotsWrap.querySelectorAll('.cs-dot').forEach(function (d, i) {
+          d.classList.toggle('active', i === current);
+        });
+        counter.textContent = (current + 1) + ' / ' + total;
+      }
+
+      slides.forEach(function (_, i) {
+        var dot = document.createElement('button');
+        dot.className = 'cs-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Pantalla ' + (i + 1));
+        dot.addEventListener('click', function () { go(i); });
+        dotsWrap.appendChild(dot);
+      });
+
+      prevBtn.addEventListener('click', function () { go(current - 1); });
+      nextBtn.addEventListener('click', function () { go(current + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (document.activeElement && document.activeElement.closest('.cs-carousel-section')) return;
+        if (e.key === 'ArrowLeft') go(current - 1);
+        if (e.key === 'ArrowRight') go(current + 1);
+      });
+
+      var startX = 0;
+      track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        var diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) { resetAutoplay(); go(diff > 0 ? current + 1 : current - 1); }
+      });
+
+      // Autoplay — pausa al interactuar, retoma 6s después
+      var autoplayInterval;
+      function startAutoplay() {
+        autoplayInterval = setInterval(function () { go(current + 1); }, 4000);
+      }
+      function resetAutoplay() {
+        clearInterval(autoplayInterval);
+        startAutoplay();
+      }
+      prevBtn.addEventListener('click', resetAutoplay);
+      nextBtn.addEventListener('click', resetAutoplay);
+      dotsWrap.addEventListener('click', resetAutoplay);
+      startAutoplay();
+    })();
+  </script>
+</body>
+</html>

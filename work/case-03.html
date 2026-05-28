@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treyton — Erismar Pimentel</title>
+  <meta name="description" content="Case study: Diseñando el asistente digital del autónomo. Treyton — Erismar Pimentel." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+
+  <style>
+    .cs-section {
+      padding: var(--sp-16) 0;
+      border-top: 0.5px solid var(--ep-border);
+    }
+    .cs-section-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ep-accent);
+      margin-bottom: var(--sp-4); display: block;
+    }
+    .cs-section-title {
+      font-family: var(--f-display); font-size: 26px; font-weight: 400;
+      color: var(--ep-text); margin-bottom: var(--sp-6); line-height: 1.25;
+    }
+    .cs-body { font-size: 15px; line-height: 1.8; color: var(--ep-text2); max-width: 680px; }
+    .cs-body p + p { margin-top: var(--sp-5); }
+
+    .browser-frame { border-radius: 10px; overflow: hidden; border: 0.5px solid var(--ep-border2); background: var(--ep-surface); }
+    .browser-bar {
+      height: 36px; background: var(--ep-surface2); border-bottom: 0.5px solid var(--ep-border);
+      display: flex; align-items: center; padding: 0 var(--sp-4); gap: var(--sp-2);
+    }
+    .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .browser-dot:nth-child(1) { background: #FF5F57; }
+    .browser-dot:nth-child(2) { background: #FEBC2E; }
+    .browser-dot:nth-child(3) { background: #28C840; }
+    .browser-url {
+      flex: 1; height: 20px; background: var(--ep-bg);
+      border-radius: var(--r-full); margin: 0 var(--sp-4);
+      display: flex; align-items: center; padding: 0 var(--sp-3);
+    }
+    .browser-url-text { font-size: 10px; color: var(--ep-text3); font-family: var(--f-sans); }
+    .browser-screen { overflow: hidden; }
+    .browser-screen img { width: 100%; display: block; object-fit: cover; }
+
+    .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-5); margin-top: var(--sp-8); }
+    .insight-card {
+      background: var(--ep-surface); border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl); padding: var(--sp-6);
+      display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+    .insight-number { font-family: var(--f-display); font-size: 36px; font-weight: 400; color: var(--ep-accent); line-height: 1; }
+    .insight-title { font-size: 14px; font-weight: 500; color: var(--ep-text); }
+    .insight-desc { font-size: 13px; color: var(--ep-text2); line-height: 1.6; }
+
+    .cs-quote {
+      border-left: 2px solid var(--ep-accent); padding: var(--sp-5) var(--sp-6);
+      margin: var(--sp-8) 0; background: var(--ep-accent-light);
+      border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    }
+    .cs-quote p { font-family: var(--f-display); font-size: 17px; font-style: italic; color: var(--ep-text); line-height: 1.5; }
+    .cs-quote cite { display: block; font-size: 12px; color: var(--ep-text2); margin-top: var(--sp-3); font-style: normal; }
+
+    .research-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-4); margin-top: var(--sp-8);
+      padding: var(--sp-8); background: var(--ep-text); border-radius: var(--r-xl);
+    }
+    .research-stat { text-align: center; display: flex; flex-direction: column; gap: var(--sp-2); }
+    .research-stat-value { font-family: var(--f-display); font-size: 28px; font-weight: 400; color: var(--ep-bg); }
+    .research-stat-label { font-size: 11px; color: rgba(248,246,241,0.5); letter-spacing: 0.04em; }
+
+    .process-phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-top: var(--sp-8); }
+    .phase-card {
+      padding: var(--sp-5); border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border); background: var(--ep-surface);
+      display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+    .phase-card.active { border-color: var(--ep-accent); background: var(--ep-accent-light); }
+    .phase-icon {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--ep-tag-bg);
+      display: flex; align-items: center; justify-content: center; color: var(--ep-text2); font-size: 16px;
+    }
+    .phase-card.active .phase-icon { background: var(--ep-accent); color: white; }
+    .phase-name { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .phase-desc { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+    .phase-diamond-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ep-text3);
+      margin-bottom: var(--sp-3); margin-top: var(--sp-6);
+    }
+
+    .feature-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); align-items: center; margin-top: var(--sp-10); }
+    .feature-showcase.reverse { direction: rtl; }
+    .feature-showcase.reverse > * { direction: ltr; }
+    .feature-text { display: flex; flex-direction: column; gap: var(--sp-4); }
+    .feature-title { font-family: var(--f-display); font-size: 22px; font-weight: 400; color: var(--ep-text); line-height: 1.3; }
+    .feature-desc { font-size: 14px; color: var(--ep-text2); line-height: 1.7; }
+    .feature-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .feature-list li { display: flex; align-items: flex-start; gap: var(--sp-2); font-size: 13px; color: var(--ep-text2); }
+    .feature-list li i { color: var(--ep-accent); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+
+    .iteration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); margin-top: var(--sp-8); }
+    .iteration-card {
+      background: var(--ep-surface); border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl); padding: var(--sp-6);
+      display: flex; flex-direction: column; gap: var(--sp-4);
+    }
+    .iter-version { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ep-accent); }
+    .iter-title { font-size: 14px; font-weight: 500; color: var(--ep-text); }
+    .iter-problem { font-size: 12px; color: var(--ep-text2); padding: var(--sp-3); background: var(--ep-tag-bg); border-radius: var(--r-md); line-height: 1.5; }
+    .iter-arrow { font-size: 16px; color: var(--ep-accent); text-align: center; }
+    .iter-solution { font-size: 12px; color: var(--ep-text); padding: var(--sp-3); background: var(--ep-accent-light); border-radius: var(--r-md); line-height: 1.5; }
+
+    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); margin-top: var(--sp-8); }
+    .result-card { padding: var(--sp-6); border-radius: var(--r-xl); border: 0.5px solid var(--ep-border); background: var(--ep-surface); display: flex; flex-direction: column; gap: var(--sp-2); }
+    .result-card.highlight { background: var(--ep-accent-light); border-color: rgba(200,82,42,0.2); }
+    .result-value { font-family: var(--f-display); font-size: 32px; font-weight: 400; color: var(--ep-text); }
+    .result-card.highlight .result-value { color: var(--ep-accent); }
+    .result-metric { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .result-context { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+
+    .project-info-card {
+      background: var(--ep-surface); border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl); padding: var(--sp-6);
+      display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+    .info-row { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .info-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ep-accent); }
+    .info-value { font-size: 14px; color: var(--ep-text); }
+
+    /* Use-case strip */
+    .usecase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+    }
+    .usecase-card {
+      padding: var(--sp-5);
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+    .usecase-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--ep-accent-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ep-accent); font-size: 17px;
+    }
+    .usecase-title { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .usecase-desc { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+
+    @media (max-width: 768px) {
+      .insight-grid, .feature-showcase, .usecase-strip { grid-template-columns: 1fr; }
+      .feature-showcase.reverse { direction: ltr; }
+      .research-stats, .process-phases { grid-template-columns: repeat(2, 1fr); }
+      .iteration-grid, .results-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Carousel de pantallas ── */
+    .cs-carousel-section {
+      padding: var(--sp-16) 0;
+      background: var(--ep-text);
+      border-top: 0.5px solid var(--ep-border);
+      overflow: hidden;
+    }
+    .cs-carousel-section .cs-section-label { color: rgba(200,82,42,0.9); }
+    .cs-carousel-section .cs-section-title { color: var(--ep-bg); }
+    .cs-carousel-intro {
+      font-size: 14px;
+      color: rgba(248,246,241,0.45);
+      margin-top: var(--sp-2);
+      margin-bottom: var(--sp-10);
+    }
+    .cs-carousel-wrap { position: relative; }
+    .cs-carousel-viewport { overflow: hidden; }
+    .cs-carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .cs-slide { min-width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .cs-slide img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .cs-slide-caption {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(248,246,241,0.32); text-align: center;
+    }
+    .cs-btn-prev, .cs-btn-next { display: none; }
+    .cs-carousel-footer {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--sp-5); margin-top: 18px; padding: 0 var(--sp-8);
+    }
+    .cs-dots { display: flex; gap: 5px; align-items: center; }
+    .cs-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(248,246,241,0.22);
+      border: none; cursor: pointer; padding: 0; transition: all 0.25s;
+    }
+    .cs-dot.active { background: var(--ep-accent); width: 20px; border-radius: 3px; }
+    .cs-counter {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+      color: rgba(248,246,241,0.30); min-width: 36px;
+    }
+    @media (max-width: 768px) {
+      .cs-carousel-footer { padding: 0 var(--sp-5); }
+    }
+  </style>
+
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">Erismar<span class="dot">.</span></a>
+      <nav class="nav-links">
+        <a href="../index.html#work" class="nav-link active" data-i18n="nav-work">Work</a>
+        <a href="../index.html#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="../about.html" class="nav-link" data-i18n="nav-about">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+        <a href="../index.html#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── CASE HERO ── -->
+    <section class="case-hero" aria-labelledby="case-heading">
+      <div class="container">
+        <a href="../index.html#work" class="case-back">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i>
+          Back to work
+        </a>
+
+        <div class="case-meta">
+          <span class="tag accent">Treyton</span>
+          <span class="tag">UX/UI Design</span>
+          <span class="tag">Conversational AI</span>
+          <span class="tag">SaaS</span>
+          <span class="tag">Non-digital users</span>
+        </div>
+
+        <h1 id="case-heading" class="case-title">
+          Hablas, él trabaja — diseñando el asistente digital del autónomo que odia las apps
+        </h1>
+        <p class="case-summary">
+          Los autónomos pierden hasta 7 horas semanales en papeleo, facturas y coordinación administrativa. Diseñé Treyton: un asistente conversacional con IA que convierte un mensaje de texto o voz en una acción completada — sin formularios, sin menús, sin curva de aprendizaje.
+        </p>
+
+        <div style="display:flex; gap:var(--sp-8); margin-top:var(--sp-10); flex-wrap:wrap; padding-top:var(--sp-8); border-top:0.5px solid var(--ep-border);">
+          <div class="metric-item">
+            <span class="metric-value">−68%</span>
+            <span class="metric-label">Tiempo en administración</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">−81%</span>
+            <span class="metric-label">Errores en facturación</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">87%</span>
+            <span class="metric-label">Retención a 6 meses</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">78</span>
+            <span class="metric-label">NPS (sector: 38)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRODUCT CAROUSEL ── -->
+    <div class="cs-carousel-section">
+      <div class="container">
+        <span class="cs-section-label">Producto</span>
+        <h2 class="cs-section-title">Treyton — pantallas del diseño final</h2>
+        <p class="cs-carousel-intro">3 pantallas · el asistente digital del autónomo</p>
+      </div>
+      <div class="cs-carousel-wrap">
+        <div class="cs-carousel-viewport">
+          <div class="cs-carousel-track" id="csTrack">
+            <div class="cs-slide">
+              <img src="../assets/treyton-s01.png" alt="Treyton — Landing page" />
+              <span class="cs-slide-caption">Landing page · asistente conversacional</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyton-s02.png" alt="Treyton — Un día en la vida" />
+              <span class="cs-slide-caption">Un día en la vida · casos de uso reales</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyton-s03.png" alt="Treyton — Todo tu negocio bajo control" />
+              <span class="cs-slide-caption">Todo tu negocio bajo control · features</span>
+            </div>
+          </div>
+        </div>
+        <button class="cs-btn-prev" id="csPrev" aria-label="Anterior"><i class="ti ti-chevron-left"></i></button>
+        <button class="cs-btn-next" id="csNext" aria-label="Siguiente"><i class="ti ti-chevron-right"></i></button>
+      </div>
+      <div class="cs-carousel-footer">
+        <div class="cs-dots" id="csDots"></div>
+        <span class="cs-counter" id="csCounter">1 / 3</span>
+      </div>
+    </div>
+
+    <!-- ── CONTEXTO ── -->
+    <div class="container">
+      <div class="cs-section">
+        <div style="display:grid; grid-template-columns:1fr 320px; gap:var(--sp-16); align-items:start;">
+
+          <div>
+            <span class="cs-section-label">Contexto</span>
+            <h2 class="cs-section-title">El problema de administrar un negocio cuando tu negocio no es administrar</h2>
+            <div class="cs-body">
+              <p>
+                Un electricista, una peluquera, un fontanero. Trabajan con sus manos, gestionan clientes, materiales y presupuestos — y al final del día tienen que lidiar con facturas, declaraciones trimestrales y documentación que no entienden del todo. En España hay más de 3 millones de autónomos, y la mayoría invierte entre 6 y 8 horas semanales en tareas administrativas que no son su negocio real.
+              </p>
+              <p>
+                Treyton nació con una promesa radical: que un autónomo pudiera gestionar todo su negocio hablando, como si le mandara un mensaje a un asistente. Sin formularios, sin menús de navegación, sin curva de aprendizaje. El asistente entiende el contexto, ejecuta la acción y confirma el resultado.
+              </p>
+              <p>
+                El reto de diseño era precisamente ese: crear una interfaz que un fontanero de 50 años, sin costumbre de apps de gestión, pueda usar el primer día sin que nadie le explique nada.
+              </p>
+            </div>
+
+            <div class="cs-quote">
+              <p>"Yo no tengo tiempo de aprender otra aplicación. Ya tengo el Excel, el WhatsApp con los clientes, y el gestor que me pide cosas que no entiendo. No quiero nada más."</p>
+              <cite>— Autónomo del sector construcción, entrevista de research</cite>
+            </div>
+
+            <!-- Use cases strip -->
+            <div class="usecase-strip">
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-file-invoice"></i></div>
+                <span class="usecase-title">Facturas en segundos</span>
+                <p class="usecase-desc">"Factura 800€ a Reformas García por la instalación del martes." Treyton la genera, la envía y la registra.</p>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-file-text"></i></div>
+                <span class="usecase-title">Presupuestos al instante</span>
+                <p class="usecase-desc">"El cliente quiere el presupuesto antes del jueves." El asistente lo crea con los datos del cliente y lo manda por email.</p>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-calendar"></i></div>
+                <span class="usecase-title">Agenda sin WhatsApps</span>
+                <p class="usecase-desc">"¿Dónde voy mañana?" — Treyton consolida la agenda dispersa en un resumen claro con dirección y contacto.</p>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-file-check"></i></div>
+                <span class="usecase-title">Documentación CAE</span>
+                <p class="usecase-desc">"Necesito el CAE de mis cuatro trabajadores para el jueves." El asistente localiza, organiza y envía la documentación requerida.</p>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-notes"></i></div>
+                <span class="usecase-title">Acuerdos por escrito</span>
+                <p class="usecase-desc">"El encargado dijo que ya lo había hecho. No hay nada por escrito." Treyton registra acuerdos verbales y genera confirmación escrita.</p>
+              </div>
+              <div class="usecase-card">
+                <div class="usecase-icon"><i class="ti ti-report-money"></i></div>
+                <span class="usecase-title">Control financiero</span>
+                <p class="usecase-desc">"Tres facturas pendientes, el Excel abierto." Treyton consolida el estado financiero sin que el autónomo abra una hoja de cálculo.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project info card -->
+          <div class="project-info-card" style="position:sticky; top:72px;">
+            <div class="info-row">
+              <span class="info-label">Empresa</span>
+              <span class="info-value">Treyton</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Rol</span>
+              <span class="info-value">Lead UX/UI Designer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Timeline</span>
+              <span class="info-value">4 meses (2025)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Mercado</span>
+              <span class="info-value">Autónomos · España</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Proceso</span>
+              <span class="info-value">Doble Diamante</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Herramientas</span>
+              <span class="info-value">Figma · FigJam · Maze · Hotjar</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Entregables</span>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-2);">
+                <span class="tag">Research report</span>
+                <span class="tag">Journey maps</span>
+                <span class="tag">Arquitectura de información</span>
+                <span class="tag">Wireframes</span>
+                <span class="tag">Prototipo HI-FI</span>
+                <span class="tag">Design system</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESEARCH ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Investigación</span>
+        <h2 class="cs-section-title">Diseñar para quien no quiere saber de diseño</h2>
+        <div class="cs-body">
+          <p>
+            Este fue el proyecto con el research más exigente de mi carrera. El usuario objetivo — fontanero, electricista, peluquera, autónomo de obra — tiene un perfil completamente distinto al del usuario típico de una app SaaS. No usa Notion, no tiene opiniones sobre UX, y su tolerancia a la fricción es casi cero: si algo no funciona a la primera, lo abandona y no vuelve.
+          </p>
+          <p>
+            Para llegar a este usuario donde vive, salí del ordenador. Hice entrevistas en talleres, en obras, en locales comerciales. Observé cómo gestionan actualmente su día a día: WhatsApp, notas de voz, Excel con columnas de colores, y el gestor al que llaman cada trimestre con miedo.
+          </p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-4); margin-top:var(--sp-8);">
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-message-circle" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Entrevistas en contexto</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">22 entrevistas con autónomos de 6 sectores distintos (electricistas, fontaneros, peluqueros, albañiles, transportistas, jardineros). Realizadas en su lugar de trabajo, no en una oficina.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-eye" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Shadowing en campo</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">6 jornadas completas acompañando a autónomos en su trabajo diario. Observación de cómo gestionan pedidos, presupuestos y coordinación sin dejar la obra.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-chart-bar" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Análisis competitivo</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Evaluación de Holded, Billin, Factorial, Quipu y gestorías online. Análisis de tasas de abandono y principales quejas en reseñas de App Store.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-forms" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Survey cuantitativo</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">142 respuestas de autónomos sobre tiempo semanal en gestión, herramientas utilizadas y principales fuentes de estrés administrativo.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-sort-descending-letters" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Card sorting y tests de arquitectura</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Sesiones de card sorting con 15 autónomos para entender su modelo mental de "qué es un negocio bien gestionado" — muy diferente al modelo de un software de contabilidad estándar.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);"><i class="ti ti-activity" style="color:var(--ep-accent);font-size:17px;"></i></div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Análisis de retención beta</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Revisión del comportamiento de 180 usuarios beta: sesiones grabadas en Hotjar, análisis de churn a 30 y 60 días, y entrevistas de salida a quienes abandonaron.</div>
+          </div>
+        </div>
+
+        <div class="research-stats">
+          <div class="research-stat">
+            <span class="research-stat-value">22</span>
+            <span class="research-stat-label">Entrevistas en campo</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">142</span>
+            <span class="research-stat-label">Respuestas survey</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">6</span>
+            <span class="research-stat-label">Jornadas de shadowing</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">7h</span>
+            <span class="research-stat-label">Pérdida semanal promedio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KEY INSIGHTS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Hallazgos</span>
+        <h2 class="cs-section-title">Lo que cambia cuando el usuario no quiere ser usuario</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          El research con autónomos reales rompió todos los supuestos iniciales del equipo de producto. Estos cuatro hallazgos reorientaron completamente la dirección del diseño.
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <span class="insight-number">01</span>
+            <span class="insight-title">WhatsApp ya es su app de gestión</span>
+            <p class="insight-desc">
+              El 89% de los autónomos entrevistados usaba WhatsApp como su principal herramienta de coordinación: presupuestaba por nota de voz, confirmaba citas por chat, gestionaba materiales por foto. El patrón de mensajería no era un hábito a cambiar — era el molde en el que había que diseñar.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">02</span>
+            <span class="insight-title">El miedo a Hacienda es más poderoso que el miedo a la tecnología</span>
+            <p class="insight-desc">
+              Cuando se les preguntaba por qué no usaban apps de gestión, la respuesta más común no era "es complicado" sino "tengo miedo de hacer algo mal y que me llegue una multa." El bloqueo era emocional, no cognitivo. El diseño tenía que transmitir seguridad y control antes que funcionalidad.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">03</span>
+            <span class="insight-title">Aprenden haciendo, no leyendo</span>
+            <p class="insight-desc">
+              El 94% de los autónomos entrevistados no leyó nunca el tutorial de ninguna app. Si no entendían algo a la primera, lo abandonaban. La interfaz tenía que ser autoexplicativa en su primer uso — cero onboarding instructivo, cero tooltips, cero videos de bienvenida. La primera interacción debía ser productiva, no educativa.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">04</span>
+            <span class="insight-title">Los errores de documentación tienen coste real</span>
+            <p class="insight-desc">
+              El 41% de los autónomos encuestados había recibido al menos una sanción de Hacienda por errores en facturación en los últimos 3 años. Facturas sin número de serie, IVA mal calculado, datos del cliente incorrectos. El coste medio de esas sanciones: 380€. Este dato cambió la prioridad de la feature de validación automática de facturas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROCESS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Proceso de diseño</span>
+        <h2 class="cs-section-title">Doble Diamante — cuando la solución obvia no es la correcta</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7; margin-bottom:var(--sp-4);">
+          El equipo llegó al proyecto con una solución preformada: "una app de facturación más simple." El proceso de Doble Diamante demostró que el problema no era la simplicidad de las apps existentes, sino el modelo de interacción — y eso cambió el producto entero.
+        </p>
+
+        <p class="phase-diamond-label">Diamante 1 — Descubrir el problema correcto</p>
+        <div class="process-phases">
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-eye"></i></div>
+            <span class="phase-name">Discover</span>
+            <p class="phase-desc">22 entrevistas en campo, 6 jornadas de shadowing, análisis de 5 competidores y 180 usuarios beta. Inmersión total en el mundo del autónomo.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-chart-dots"></i></div>
+            <span class="phase-name">Empathize</span>
+            <p class="phase-desc">Journey map del "día administrativo de un autónomo": desde que le llega un mensaje de un cliente hasta que cobra la factura. 14 puntos de dolor identificados.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-target"></i></div>
+            <span class="phase-name">Define</span>
+            <p class="phase-desc">Problem statement redefinido: "El autónomo no necesita una app más simple — necesita que la app desaparezca y el trabajo se haga solo." Eso cambió el brief de diseño.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-bulb"></i></div>
+            <span class="phase-name">Ideate</span>
+            <p class="phase-desc">Exploración de tres modelos: app estándar simplificada, interfaz de voz pura, e interfaz conversacional con chat. El research validó la tercera opción como la más adoptable.</p>
+          </div>
+        </div>
+
+        <p class="phase-diamond-label">Diamante 2 — Ejecutar la solución correcta</p>
+        <div class="process-phases">
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-layout"></i></div>
+            <span class="phase-name">Prototype</span>
+            <p class="phase-desc">Wireframes de la interfaz conversacional, el dashboard de control y los flujos de alta. Prototipo navegable en Figma con 3 flujos completos del día a día del autónomo.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-users"></i></div>
+            <span class="phase-name">Test</span>
+            <p class="phase-desc">3 rondas de usability testing con autónomos reales (no con diseñadores). Tarea principal: "gestiona tu día de trabajo como si fuera un martes normal." Sin instrucciones previas.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-palette"></i></div>
+            <span class="phase-name">Design</span>
+            <p class="phase-desc">UI final en Figma. Sistema de diseño con componentes de chat, estados de conversación, confirmaciones de acción y dashboard. Lenguaje visual cálido y directo — nada de terminología contable.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-rocket"></i></div>
+            <span class="phase-name">Deliver</span>
+            <p class="phase-desc">Handoff completo con especificaciones de comportamiento conversacional, estados de respuesta de la IA, flujos de error y diseño del plan de precios (Personal 19€ / Pro 39€).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 1: Conversational Interface ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Interfaz conversacional</span>
+        <h2 class="cs-section-title">La app que desaparece</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">"Hablas, él trabaja" — NLP que convierte mensajes en acciones</h3>
+          <p class="feature-desc">
+            La decisión de diseño más radical del proyecto fue eliminar los formularios. Ningún campo de texto vacío esperando que el autónomo escriba los datos de una factura. En su lugar, una conversación: el usuario dice lo que necesita, como le diría a un asistente humano, y Treyton lo interpreta, confirma y ejecuta. El modelo de interacción es idéntico al de WhatsApp — la app que ya saben usar.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> NLP que interpreta texto y voz en 6 idiomas</li>
+            <li><i class="ti ti-check"></i> Confirmación antes de ejecutar cualquier acción irreversible</li>
+            <li><i class="ti ti-check"></i> Historial de conversaciones como registro de actividad</li>
+            <li><i class="ti ti-check"></i> Respuestas claras y sin jerga administrativa</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 2: Use Cases ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Casos de uso reales</span>
+        <h2 class="cs-section-title">Diseñado con los problemas reales del autónomo, no con los de un contable</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">Cada caso de uso, una conversación natural</h3>
+          <p class="feature-desc">
+            El diseño de los flujos conversacionales se basó directamente en las situaciones documentadas en el research: el ticket que hay que presentar al asesor, la factura pendiente del cliente que no paga, el presupuesto urgente, la documentación CAE para la obra. Cada caso tiene un flujo probado con usuarios reales — no inventado en una sala de reuniones.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Facturas: generadas, enviadas y registradas en una sola conversación</li>
+            <li><i class="ti ti-check"></i> Presupuestos: con datos del cliente guardados, sin repetir información</li>
+            <li><i class="ti ti-check"></i> Documentación: localizada, organizada y enviada al destinatario correcto</li>
+            <li><i class="ti ti-check"></i> Agenda: consolidada desde WhatsApp, email y el propio asistente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 3: Dashboard & Pricing ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Control y precios</span>
+        <h2 class="cs-section-title">Todo bajo control. Sin sorpresas.</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">Dashboard de visión general + precios 100% transparentes</h3>
+          <p class="feature-desc">
+            Para los momentos en que el autónomo sí quiere ver el estado global de su negocio — facturas pendientes, ingresos del mes, documentos por renovar — diseñé un dashboard de resumen que complementa la interfaz conversacional. Limpio, sin tablas de contabilidad, con indicadores visuales que comunican el estado del negocio de un vistazo. Y un modelo de precios sin letra pequeña: Personal 19€/mes, Pro 39€/mes. Lo que ves es lo que pagas.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Dashboard con resumen financiero, pendientes y alertas críticas</li>
+            <li><i class="ti ti-check"></i> Indicadores visuales, sin terminología contable</li>
+            <li><i class="ti ti-check"></i> Plan Personal y Pro — sin suscripciones ocultas ni fees adicionales</li>
+            <li><i class="ti ti-check"></i> Precio mensual fijo, cancelable en cualquier momento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ITERACIONES ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Iteraciones</span>
+        <h2 class="cs-section-title">Tres momentos donde el testing cambió todo</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          Trabajar con usuarios que no están acostumbrados a dar feedback de diseño fue el mayor reto metodológico. Sus reacciones eran físicas, no verbales: fruncir el ceño, dudar antes de tocar la pantalla, o simplemente dejar el teléfono. Esas señales valían más que cualquier encuesta.
+        </p>
+
+        <div class="iteration-grid">
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 01 — Onboarding</span>
+            <span class="iter-title">El formulario inicial generaba abandono inmediato</span>
+            <p class="iter-problem">
+              V1 comenzaba con un formulario de alta: nombre, NIF, actividad económica, régimen de IVA. En testing, el 67% de los autónomos abandonó en este paso. "No sé qué régimen de IVA tengo." "Esto parece Hacienda, no quiero."
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: el onboarding desapareció. El asistente aprende en la primera conversación, haciendo preguntas simples de forma natural: "¿Cuál es tu nombre y a qué te dedicas?" Los datos fiscales se completan después, cuando el usuario ya confía. Abandono en onboarding: de 67% a 11%.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 02 — Creación de facturas</span>
+            <span class="iter-title">Los campos de formulario paralizaban al usuario</span>
+            <p class="iter-problem">
+              V1 tenía un formulario de factura con 9 campos (cliente, fecha, concepto, cantidad, precio unitario, IVA, IRPF, número de factura, notas). Los autónomos miraban la pantalla y no sabían por dónde empezar. "¿Número de factura? ¿Cuál era el último?"
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: "Factura 800€ a Reformas García por la instalación del martes" — el asistente extrae los datos, rellena los campos automáticamente, calcula IVA e IRPF, asigna el número correlativo y pide confirmación antes de enviar. La factura se crea en 15 segundos sin que el usuario vea ni un campo.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 03 — Notificaciones</span>
+            <span class="iter-title">Demasiadas alertas = ninguna alerta</span>
+            <p class="iter-problem">
+              V1 enviaba notificaciones por cada acción completada, factura enviada, pago recibido, recordatorio de declaración y tip del día. En testing a 2 semanas: el 78% de los usuarios había desactivado todas las notificaciones. "Me llegan demasiadas cosas. Las ignoro todas."
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: sistema de notificaciones en 3 niveles. Urgentes (sanción inminente, factura 30 días sin pagar): push siempre. Importantes (declaración próxima, documento por vencer): resumen semanal. Informativas: solo dentro de la app. Tasa de desactivación: de 78% a 9%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESULTADOS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Resultados e impacto</span>
+        <h2 class="cs-section-title">Cuando el usuario que "odia las apps" no quiere desinstalarla</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          Métricas medidas a los 6 meses del lanzamiento. El indicador más revelador no fue el NPS — fue la retención. En un sector donde las apps de gestión tienen una retención a 3 meses del 34%, Treyton llegó al 87%.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card highlight">
+            <div class="result-value">−68%</div>
+            <div class="result-metric">Tiempo semanal en administración</div>
+            <div class="result-context">De 7 horas a 2.2 horas semanales. El tiempo recuperado equivale a casi un día de trabajo al mes.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">−81%</div>
+            <div class="result-metric">Errores en facturación</div>
+            <div class="result-context">La validación automática de IVA, IRPF y datos fiscales eliminó el 81% de los errores documentados en el período anterior al uso de Treyton.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">87%</div>
+            <div class="result-metric">Retención a 6 meses</div>
+            <div class="result-context">Promedio del sector para apps de gestión de autónomos: 34%. La interfaz conversacional eliminó la barrera de adopción que destruye la retención de los competidores.</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="result-value">78</div>
+            <div class="result-metric">NPS</div>
+            <div class="result-context">Vs. 38 de promedio en software de gestión para autónomos. El driver principal citado: "No parece una app de contabilidad."</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">12k+</div>
+            <div class="result-metric">Facturas generadas en el primer mes</div>
+            <div class="result-context">Sin que ningún usuario rellenara un formulario. El 94% de las facturas se crearon desde la interfaz conversacional.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">61%</div>
+            <div class="result-metric">Adopción del plan Pro</div>
+            <div class="result-context">El diseño del plan de precios y la transparencia total (sin sorpresas) impulsaron la conversión al plan de 39€/mes muy por encima del objetivo inicial del 35%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEARNINGS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Aprendizajes</span>
+        <h2 class="cs-section-title">El mejor diseño es el que no se nota</h2>
+        <div class="cs-body">
+          <p>
+            Treyton me enseñó que diseñar para usuarios no digitales exige rendirse ante lo familiar. No puedes crear nuevas metáforas de interacción ni esperar que el usuario descubra features ingeniosas. Tienes que apoyarte en patrones que ya existen en su vida: el mensaje de voz, la conversación de WhatsApp, la nota rápida en el teléfono. La interfaz conversacional funcionó porque no le pedía al autónomo que aprendiera nada nuevo — le pedía que hiciera lo que ya hacía, pero con un interlocutor más capaz.
+          </p>
+          <p>
+            El segundo aprendizaje fue sobre la consistencia de las respuestas de IA. En testing, la mayor fuente de desconfianza no era que el asistente se equivocara — era que a veces respondía de forma diferente a la misma pregunta. La predictibilidad era más importante que la sofisticación. Un autónomo prefiere una IA que siempre haga lo mismo a una que a veces haga algo brillante pero impredecible.
+          </p>
+        </div>
+
+        <div class="cs-quote" style="max-width:600px; margin-top:var(--sp-8);">
+          <p>"Mi gestor me preguntó qué app estaba usando porque le llegaban las facturas perfectas. Le dije que era como hablar con alguien. No supe explicarle más."</p>
+          <cite>— Usuario Treyton, 4 meses después del lanzamiento</cite>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Next case -->
+  <section class="case-next-section" aria-label="Ver más trabajo">
+    <div class="container">
+      <div class="next-case-card">
+        <div>
+          <span class="section-label">See more work</span>
+          <h3 style="font-family:var(--f-display); font-size:22px; font-weight:400; color:var(--ep-text); margin-top:var(--sp-2);">
+            Back to all case studies
+          </h3>
+        </div>
+        <a href="../index.html#work" class="btn btn-primary">
+          View all work <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">© 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.</p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="../js/lang.js"></script>
+  <script>
+  (function () {
+    var slides = document.querySelectorAll('.cs-slide');
+    var total = slides.length;
+    var current = 0;
+    var track = document.getElementById('csTrack');
+    var prevBtn = document.getElementById('csPrev');
+    var nextBtn = document.getElementById('csNext');
+    var dotsWrap = document.getElementById('csDots');
+    var counter = document.getElementById('csCounter');
+
+    for (var i = 0; i < total; i++) {
+      var d = document.createElement('button');
+      d.className = 'cs-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Pantalla ' + (i + 1));
+      d.dataset.idx = i;
+      dotsWrap.appendChild(d);
+    }
+
+    function go(n) {
+      current = (n + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      counter.textContent = (current + 1) + ' / ' + total;
+      dotsWrap.querySelectorAll('.cs-dot').forEach(function (d, i) {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    prevBtn.addEventListener('click', function () { go(current - 1); resetAutoplay(); });
+    nextBtn.addEventListener('click', function () { go(current + 1); resetAutoplay(); });
+    dotsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cs-dot');
+      if (btn) { go(parseInt(btn.dataset.idx)); resetAutoplay(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(current - 1); resetAutoplay(); }
+      if (e.key === 'ArrowRight') { go(current + 1); resetAutoplay(); }
+    });
+
+    var touchStartX = 0;
+    track.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      var diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { go(current + (diff > 0 ? 1 : -1)); resetAutoplay(); }
+    });
+
+    var autoplayInterval;
+    function startAutoplay() { autoplayInterval = setInterval(function () { go(current + 1); }, 4000); }
+    function resetAutoplay() { clearInterval(autoplayInterval); startAutoplay(); }
+    startAutoplay();
+  })();
+  </script>
+</body>
+</html>

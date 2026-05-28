@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erismar Pimentel — UX/UI Designer</title>
+  <meta name="description" content="UX/UI Designer with 3 years of experience in SaaS products. Portfolio of Erismar Pimentel." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <!-- Theme init (before paint) -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Erismar Pimentel — inicio">
+        Erismar<span class="dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#work" class="nav-link" data-i18n="nav-work">Work</a>
+        <a href="#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="about.html" class="nav-link" data-i18n="nav-about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Language switch -->
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+
+        <!-- Dark mode toggle -->
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+
+        <!-- CTA -->
+        <a href="#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+    <section class="ep-hero" aria-labelledby="hero-heading">
+      <div class="hero-bg-text" aria-hidden="true">UX</div>
+
+      <div class="hero-inner">
+        <!-- Status -->
+        <div class="hero-status">
+          <span class="status-dot" data-i18n="hero-status">Available for new projects</span>
+        </div>
+
+        <!-- Tagline -->
+        <h1 id="hero-heading" class="hero-tagline" data-i18n="hero-tagline">
+          I design interfaces that <em>feel obvious</em> — until you realize they aren't.
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle" data-i18n="hero-subtitle">
+          UX/UI Designer with 3 years of experience in SaaS products. I bridge business, users and brand into one seamless experience.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-primary" data-i18n="hero-cta1">
+            View my work
+          </a>
+          <a href="#" class="btn btn-ghost" data-i18n="hero-cta2">
+            <i class="ti ti-download" aria-hidden="true"></i>
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <i class="ti ti-arrow-down"></i>
+        scroll
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ WORK ══════════════════════════════ -->
+    <section id="work" class="ep-section" aria-labelledby="work-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label" data-i18n="work-label">Selected Work</span>
+          <h2 id="work-heading" class="section-title" data-i18n="work-title">
+            Projects that <em>make an impact</em>
+          </h2>
+          <p class="section-desc" data-i18n="work-desc">
+            Four case studies that show my end-to-end process — from research to delivery.
+          </p>
+        </header>
+
+        <div class="work-grid">
+
+          <!-- Card 01 — Gueswi (Featured) -->
+          <a href="work/case-01.html" class="work-card featured" aria-label="Ver caso de estudio: Gueswi inbox omnicanal">
+            <div class="card-media">
+              <img src="assets/gueswi-full.png" alt="Gueswi — inbox omnicanal" style="object-position:0 0%;" />
+            </div>
+            <div class="card-info">
+              <div class="card-top-row">
+                <div class="card-tags">
+                  <span class="tag accent">Gueswi</span>
+                  <span class="tag">UX/UI Design</span>
+                  <span class="tag">Omnichannel</span>
+                  <span class="tag">SaaS · AI</span>
+                </div>
+                <span class="card-cta" data-i18n="case-cta">View case study →</span>
+              </div>
+              <h3 class="card-title">Gueswi — De 6 apps a una sola — inbox omnicanal para equipos de venta y soporte</h3>
+            </div>
+          </a>
+
+          <!-- Card 02 — Treyboat -->
+          <a href="work/case-02.html" class="work-card" aria-label="Ver caso de estudio: Treyboat marketplace de botes">
+            <div class="card-media">
+              <img src="assets/treyboat-home.png" alt="Treyboat — marketplace de botes en Miami" style="object-position:0 18%;" />
+            </div>
+            <div class="card-info">
+              <div class="card-top-row">
+                <div class="card-tags">
+                  <span class="tag accent">Treyboat</span>
+                  <span class="tag">UX/UI Design</span>
+                  <span class="tag">Marketplace</span>
+                </div>
+                <span class="card-cta" data-i18n="case-cta">View case study →</span>
+              </div>
+              <h3 class="card-title">Treyboat — De llamadas a clics — marketplace de charter náutico en Miami</h3>
+            </div>
+          </a>
+
+          <!-- Card 03 — Treyton -->
+          <a href="work/case-03.html" class="work-card" aria-label="Ver caso de estudio: Treyton asistente digital para autónomos">
+            <div class="card-media">
+              <img src="assets/treyton-full.png" alt="Treyton — asistente conversacional para autónomos" style="object-position:0 6%;" />
+            </div>
+            <div class="card-info">
+              <div class="card-top-row">
+                <div class="card-tags">
+                  <span class="tag accent">Treyton</span>
+                  <span class="tag">UX/UI Design</span>
+                  <span class="tag">Conversational AI</span>
+                </div>
+                <span class="card-cta" data-i18n="case-cta">View case study →</span>
+              </div>
+              <h3 class="card-title">Treyton — Hablas, él trabaja — el asistente digital del autónomo</h3>
+            </div>
+          </a>
+
+          <!-- Card 04 — Coming soon -->
+          <div class="coming-soon-card" aria-label="Caso de estudio en preparación">
+            <i class="ti ti-lock" aria-hidden="true" style="font-size:28px; color:var(--ep-text3); opacity:0.5;"></i>
+            <span class="coming-soon-label" data-i18n="coming-label">In progress</span>
+            <p class="coming-soon-title" data-i18n="coming-title">Case study coming soon</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ PROCESS ══════════════════════════════ -->
+    <section id="process" class="ep-process" aria-labelledby="process-heading">
+      <div class="container">
+        <header class="section-header" style="margin-bottom: 0;">
+          <span class="section-label" data-i18n="process-label">My Process</span>
+          <h2 id="process-heading" class="section-title" data-i18n="process-title">
+            How I <em>design</em>
+          </h2>
+          <p class="process-intro" data-i18n="process-intro">
+            I follow the Double Diamond framework — diverging to discover the right problem, then converging to deliver the right solution. Every project moves through these eight stages.
+          </p>
+        </header>
+
+        <!-- Diamond 1 -->
+        <p class="process-row-label" data-i18n="diamond1-label">Diamond 1 — Discover the right problem</p>
+        <div class="process-diamond">
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-eye" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-discover">Discover</span>
+            <span class="process-step-desc" data-i18n="step-discover-desc">Research, interviews, analytics</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-chart-dots" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-empathize">Empathize</span>
+            <span class="process-step-desc" data-i18n="step-empathize-desc">User journeys, pain points, personas</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-target" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-define">Define</span>
+            <span class="process-step-desc" data-i18n="step-define-desc">HMW, problem statement, KPIs</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-ideate">Ideate</span>
+            <span class="process-step-desc" data-i18n="step-ideate-desc">Brainstorming, crazy 8s, sketches</span>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="process-divider" aria-hidden="true">
+          <span class="process-divider-badge" data-i18n="decision-badge">Strategic decision point</span>
+        </div>
+
+        <!-- Diamond 2 -->
+        <p class="process-row-label" data-i18n="diamond2-label">Diamond 2 — Deliver the right solution</p>
+        <div class="process-diamond">
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-layout" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-prototype">Prototype</span>
+            <span class="process-step-desc" data-i18n="step-prototype-desc">Wireframes, flows, interactive prototype</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-test">Test</span>
+            <span class="process-step-desc" data-i18n="step-test-desc">Usability testing, rapid iteration</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-palette" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-design">Design</span>
+            <span class="process-step-desc" data-i18n="step-design-desc">Final UI, design system, handoff</span>
+          </div>
+          <div class="process-step">
+            <div class="process-icon"><i class="ti ti-rocket" aria-hidden="true"></i></div>
+            <span class="process-step-name" data-i18n="step-deliver">Deliver</span>
+            <span class="process-step-desc" data-i18n="step-deliver-desc">Launch, metrics, impact</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════ TICKER ══════════════════════════════ -->
+    <div class="ep-ticker" aria-hidden="true">
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <!-- Set A -->
+          <span class="ticker-item">UX Research <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">UI Design <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Usability Testing <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Design Systems <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Wireframing <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Prototyping <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Information Architecture <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Product Strategy <span class="ticker-sep">✦</span></span>
+          <!-- Set B (duplicate for seamless loop) -->
+          <span class="ticker-item">UX Research <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">UI Design <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Usability Testing <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Design Systems <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Wireframing <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Prototyping <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Information Architecture <span class="ticker-sep">✦</span></span>
+          <span class="ticker-item">Product Strategy <span class="ticker-sep">✦</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+    <section id="contact" class="ep-contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <span class="section-label" data-i18n="contact-label">Contact</span>
+        <h2 id="contact-heading" class="contact-title" data-i18n="contact-title">
+          Got a project? <em>Let's talk.</em>
+        </h2>
+
+        <!-- Email chip -->
+        <a href="mailto:pimentelerismar@gmail.com" class="email-chip">
+          <span class="email-chip-icon" aria-hidden="true">
+            <i class="ti ti-mail"></i>
+          </span>
+          pimentelerismar@gmail.com
+        </a>
+
+        <!-- Social links -->
+        <div class="contact-links">
+          <a href="#" class="social-pill" aria-label="LinkedIn de Erismar">
+            <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+            <span data-i18n="contact-linkedin">LinkedIn</span>
+          </a>
+          <a href="#" class="social-pill" aria-label="Behance de Erismar">
+            <i class="ti ti-brand-behance" aria-hidden="true"></i>
+            <span data-i18n="contact-behance">Behance</span>
+          </a>
+          <a href="#" class="social-pill" aria-label="Descargar CV">
+            <i class="ti ti-download" aria-hidden="true"></i>
+            <span data-i18n="contact-cv">Download CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">
+        © 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.
+      </p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="js/lang.js"></script>
+</body>
+</html>

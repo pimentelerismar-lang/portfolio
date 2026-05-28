@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treyboat — Erismar Pimentel</title>
+  <meta name="description" content="Case study: Diseñando el marketplace de alquiler de botes de Miami. Treyboat — Erismar Pimentel." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+
+  <style>
+    /* ── Case study specific (same pattern as case-01) ── */
+
+    .cs-section {
+      padding: var(--sp-16) 0;
+      border-top: 0.5px solid var(--ep-border);
+    }
+    .cs-section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ep-accent);
+      margin-bottom: var(--sp-4);
+      display: block;
+    }
+    .cs-section-title {
+      font-family: var(--f-display);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ep-text);
+      margin-bottom: var(--sp-6);
+      line-height: 1.25;
+    }
+    .cs-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ep-text2);
+      max-width: 680px;
+    }
+    .cs-body p + p { margin-top: var(--sp-5); }
+
+    /* Browser frame */
+    .browser-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 0.5px solid var(--ep-border2);
+      background: var(--ep-surface);
+    }
+    .browser-bar {
+      height: 36px;
+      background: var(--ep-surface2);
+      border-bottom: 0.5px solid var(--ep-border);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--sp-4);
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+    .browser-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ep-border2); }
+    .browser-dot:nth-child(1) { background: #FF5F57; }
+    .browser-dot:nth-child(2) { background: #FEBC2E; }
+    .browser-dot:nth-child(3) { background: #28C840; }
+    .browser-url {
+      flex: 1;
+      height: 20px;
+      background: var(--ep-bg);
+      border-radius: var(--r-full);
+      margin: 0 var(--sp-4);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--sp-3);
+    }
+    .browser-url-text { font-size: 10px; color: var(--ep-text3); font-family: var(--f-sans); }
+    .browser-screen { overflow: hidden; }
+    .browser-screen img { width: 100%; display: block; object-fit: cover; }
+
+    /* Insight cards */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .insight-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .insight-number {
+      font-family: var(--f-display);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--ep-accent);
+      line-height: 1;
+    }
+    .insight-title { font-size: 14px; font-weight: 500; color: var(--ep-text); }
+    .insight-desc { font-size: 13px; color: var(--ep-text2); line-height: 1.6; }
+
+    /* Quote */
+    .cs-quote {
+      border-left: 2px solid var(--ep-accent);
+      padding: var(--sp-5) var(--sp-6);
+      margin: var(--sp-8) 0;
+      background: var(--ep-accent-light);
+      border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    }
+    .cs-quote p {
+      font-family: var(--f-display);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ep-text);
+      line-height: 1.5;
+    }
+    .cs-quote cite {
+      display: block;
+      font-size: 12px;
+      color: var(--ep-text2);
+      margin-top: var(--sp-3);
+      font-style: normal;
+    }
+
+    /* Research stats */
+    .research-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+      padding: var(--sp-8);
+      background: var(--ep-text);
+      border-radius: var(--r-xl);
+    }
+    .research-stat { text-align: center; display: flex; flex-direction: column; gap: var(--sp-2); }
+    .research-stat-value {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--ep-bg);
+    }
+    .research-stat-label { font-size: 11px; color: rgba(248,246,241,0.5); letter-spacing: 0.04em; }
+
+    /* Process phases */
+    .process-phases {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-8);
+    }
+    .phase-card {
+      padding: var(--sp-5);
+      border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border);
+      background: var(--ep-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .phase-card.active {
+      border-color: var(--ep-accent);
+      background: var(--ep-accent-light);
+    }
+    .phase-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--ep-tag-bg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ep-text2); font-size: 16px;
+    }
+    .phase-card.active .phase-icon { background: var(--ep-accent); color: white; }
+    .phase-name { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .phase-desc { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+    .phase-diamond-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ep-text3);
+      margin-bottom: var(--sp-3); margin-top: var(--sp-6);
+    }
+    .phase-diamond-label:first-child { margin-top: 0; }
+
+    /* Feature showcase */
+    .feature-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-10);
+      align-items: center;
+      margin-top: var(--sp-10);
+    }
+    .feature-showcase.reverse { direction: rtl; }
+    .feature-showcase.reverse > * { direction: ltr; }
+    .feature-text { display: flex; flex-direction: column; gap: var(--sp-4); }
+    .feature-title {
+      font-family: var(--f-display);
+      font-size: 22px; font-weight: 400;
+      color: var(--ep-text); line-height: 1.3;
+    }
+    .feature-desc { font-size: 14px; color: var(--ep-text2); line-height: 1.7; }
+    .feature-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .feature-list li {
+      display: flex; align-items: flex-start;
+      gap: var(--sp-2); font-size: 13px; color: var(--ep-text2);
+    }
+    .feature-list li i { color: var(--ep-accent); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+
+    /* Iteration cards */
+    .iteration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .iteration-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex; flex-direction: column; gap: var(--sp-4);
+    }
+    .iter-version { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ep-accent); }
+    .iter-title { font-size: 14px; font-weight: 500; color: var(--ep-text); }
+    .iter-problem {
+      font-size: 12px; color: var(--ep-text2);
+      padding: var(--sp-3); background: var(--ep-tag-bg);
+      border-radius: var(--r-md); line-height: 1.5;
+    }
+    .iter-arrow { font-size: 16px; color: var(--ep-accent); text-align: center; }
+    .iter-solution {
+      font-size: 12px; color: var(--ep-text);
+      padding: var(--sp-3); background: var(--ep-accent-light);
+      border-radius: var(--r-md); line-height: 1.5;
+    }
+
+    /* Results */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .result-card {
+      padding: var(--sp-6); border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border);
+      background: var(--ep-surface);
+      display: flex; flex-direction: column; gap: var(--sp-2);
+    }
+    .result-card.highlight {
+      background: var(--ep-accent-light);
+      border-color: rgba(200,82,42,0.2);
+    }
+    .result-value {
+      font-family: var(--f-display);
+      font-size: 32px; font-weight: 400; color: var(--ep-text);
+    }
+    .result-card.highlight .result-value { color: var(--ep-accent); }
+    .result-metric { font-size: 13px; font-weight: 500; color: var(--ep-text); }
+    .result-context { font-size: 12px; color: var(--ep-text2); line-height: 1.5; }
+
+    /* Project info card */
+    .project-info-card {
+      background: var(--ep-surface);
+      border: 0.5px solid var(--ep-border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-6);
+      display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+    .info-row { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .info-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ep-accent); }
+    .info-value { font-size: 14px; color: var(--ep-text); }
+
+    /* Audience cards */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5);
+      margin-top: var(--sp-8);
+    }
+    .audience-card {
+      padding: var(--sp-6);
+      border-radius: var(--r-xl);
+      border: 0.5px solid var(--ep-border);
+      background: var(--ep-surface);
+      display: flex; flex-direction: column; gap: var(--sp-4);
+    }
+    .audience-header {
+      display: flex; align-items: center; gap: var(--sp-3);
+    }
+    .audience-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--ep-accent-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ep-accent); font-size: 18px;
+    }
+    .audience-title { font-size: 15px; font-weight: 500; color: var(--ep-text); }
+    .audience-needs { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .audience-need {
+      display: flex; align-items: flex-start; gap: var(--sp-2);
+      font-size: 13px; color: var(--ep-text2);
+    }
+    .audience-need i { color: var(--ep-accent); font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+
+    @media (max-width: 768px) {
+      .insight-grid,
+      .audience-grid,
+      .feature-showcase { grid-template-columns: 1fr; }
+      .feature-showcase.reverse { direction: ltr; }
+      .research-stats { grid-template-columns: repeat(2, 1fr); }
+      .process-phases { grid-template-columns: repeat(2, 1fr); }
+      .iteration-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* ── Carousel de pantallas ── */
+    .cs-carousel-section {
+      padding: var(--sp-16) 0;
+      background: var(--ep-text);
+      border-top: 0.5px solid var(--ep-border);
+      overflow: hidden;
+    }
+    .cs-carousel-section .cs-section-label { color: rgba(200,82,42,0.9); }
+    .cs-carousel-section .cs-section-title { color: var(--ep-bg); }
+    .cs-carousel-intro {
+      font-size: 14px;
+      color: rgba(248,246,241,0.45);
+      margin-top: var(--sp-2);
+      margin-bottom: var(--sp-10);
+    }
+    .cs-carousel-wrap {
+      position: relative;
+    }
+    .cs-carousel-viewport { overflow: hidden; }
+    .cs-carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .cs-slide { min-width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .cs-slide img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .cs-slide-caption {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.32);
+      text-align: center;
+    }
+    .cs-btn-prev, .cs-btn-next { display: none; }
+    .cs-carousel-footer {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--sp-5); margin-top: 18px;
+      padding: 0 var(--sp-8);
+    }
+    .cs-dots { display: flex; gap: 5px; align-items: center; }
+    .cs-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(248,246,241,0.22);
+      border: none; cursor: pointer; padding: 0;
+      transition: all 0.25s;
+    }
+    .cs-dot.active { background: var(--ep-accent); width: 20px; border-radius: 3px; }
+    .cs-counter {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+      color: rgba(248,246,241,0.30); min-width: 36px;
+    }
+    @media (max-width: 768px) {
+      .cs-carousel-footer { padding: 0 var(--sp-5); }
+    }
+  </style>
+
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">Erismar<span class="dot">.</span></a>
+      <nav class="nav-links">
+        <a href="../index.html#work" class="nav-link active" data-i18n="nav-work">Work</a>
+        <a href="../index.html#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="../about.html" class="nav-link" data-i18n="nav-about">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+        <a href="../index.html#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── CASE HERO ── -->
+    <section class="case-hero" aria-labelledby="case-heading">
+      <div class="container">
+        <a href="../index.html#work" class="case-back">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i>
+          Back to work
+        </a>
+
+        <div class="case-meta">
+          <span class="tag accent">Treyboat</span>
+          <span class="tag">UX/UI Design</span>
+          <span class="tag">Marketplace</span>
+          <span class="tag">Two-sided platform</span>
+          <span class="tag">Mobile-first</span>
+        </div>
+
+        <h1 id="case-heading" class="case-title">
+          De llamadas y WhatsApps a reservar un bote en 3 clics — el marketplace de charter náutico de Miami
+        </h1>
+        <p class="case-summary">
+          El mercado de alquiler de botes en Miami funcionaba por teléfono, Instagram y negociación directa. No existía una plataforma centralizada. Diseñé Treyboat de cero: la experiencia de búsqueda, reserva, gestión para armadores y el flujo completo para brokers.
+        </p>
+
+        <div style="display:flex; gap:var(--sp-8); margin-top:var(--sp-10); flex-wrap:wrap; padding-top:var(--sp-8); border-top:0.5px solid var(--ep-border);">
+          <div class="metric-item">
+            <span class="metric-value">+41%</span>
+            <span class="metric-label">Conversión búsqueda → reserva</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">−52%</span>
+            <span class="metric-label">Tiempo promedio de reserva</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">+67%</span>
+            <span class="metric-label">Tasa de listado completado</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">200+</span>
+            <span class="metric-label">Botes listados en 3 meses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRODUCT CAROUSEL ── -->
+    <section class="cs-carousel-section" aria-label="Pantallas del producto">
+      <div class="container">
+        <span class="cs-section-label">Producto</span>
+        <h2 class="cs-section-title">Treyboat — pantallas del diseño final</h2>
+        <p class="cs-carousel-intro">6 pantallas · marketplace de charter náutico en Miami</p>
+      </div>
+      <div class="cs-carousel-wrap">
+        <div class="cs-carousel-viewport">
+          <div class="cs-carousel-track" id="csTrack">
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s01.png" alt="Treyboat — Landing page" />
+              <span class="cs-slide-caption">Homepage · Landing</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s02.png" alt="Treyboat — All boats in Miami" />
+              <span class="cs-slide-caption">All boats in Miami · catálogo</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s03.png" alt="Treyboat — Boat detail · Booking" />
+              <span class="cs-slide-caption">Boat detail · reserva</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s04.png" alt="Treyboat — For boat owners" />
+              <span class="cs-slide-caption">For boat owners · portal</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s05.png" alt="Treyboat — For brokers" />
+              <span class="cs-slide-caption">For brokers · gestión de flota</span>
+            </div>
+            <div class="cs-slide">
+              <img src="../assets/treyboat-s06.png" alt="Treyboat — Search results" />
+              <span class="cs-slide-caption">Search results · filtros</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="cs-btn-prev" id="csPrev" aria-label="Anterior">
+          <i class="ti ti-chevron-left"></i>
+        </button>
+        <button class="cs-btn-next" id="csNext" aria-label="Siguiente">
+          <i class="ti ti-chevron-right"></i>
+        </button>
+      </div>
+      <div class="cs-carousel-footer">
+        <div class="cs-dots" id="csDots"></div>
+        <span class="cs-counter" id="csCounter">1 / 6</span>
+      </div>
+    </section>
+
+    <!-- ── CONTEXTO ── -->
+    <div class="container">
+      <div class="cs-section">
+        <div style="display:grid; grid-template-columns:1fr 320px; gap:var(--sp-16); align-items:start;">
+
+          <div>
+            <span class="cs-section-label">Contexto</span>
+            <h2 class="cs-section-title">Un mercado de millones de dólares atrapado en el siglo pasado</h2>
+            <div class="cs-body">
+              <p>
+                Miami es uno de los mercados de charter náutico más activos del mundo. Cada fin de semana miles de turistas y locales buscan alquilar un yate para un cumpleaños, una despedida de soltera o simplemente explorar la bahía. El problema: ese mercado funcionaba por llamadas telefónicas, perfiles de Instagram, grupos de WhatsApp y negociaciones manuales entre clientes, armadores y brokers.
+              </p>
+              <p>
+                Treyboat nació para cambiar eso. La visión era clara: una plataforma donde cualquier persona pudiera buscar, comparar y reservar un bote en minutos, y donde los propietarios y brokers pudieran gestionar sus embarcaciones y comisiones sin fricción. Mi reto fue diseñar ambos lados del marketplace al mismo tiempo, sin que uno comprometiera al otro.
+              </p>
+            </div>
+
+            <div class="cs-quote">
+              <p>"Busco un bote en Instagram, encuentro algo bonito, mando un DM, no me responden, y al final llamo a un conocido que me pasa el número de alguien. Es agotador."</p>
+              <cite>— Potencial cliente, entrevista de research</cite>
+            </div>
+
+            <!-- Two audiences -->
+            <div class="audience-grid">
+              <div class="audience-card">
+                <div class="audience-header">
+                  <div class="audience-icon"><i class="ti ti-anchor"></i></div>
+                  <span class="audience-title">Renters — quieren experiencia</span>
+                </div>
+                <div class="audience-needs">
+                  <div class="audience-need"><i class="ti ti-point"></i>Encontrar el bote ideal rápido y sin llamar a nadie</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>Ver fotos reales, capacidad, precio total sin sorpresas</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>Reservar con confianza (reviews, Instant Book)</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>Opciones para grupos grandes (8–20 personas)</div>
+                </div>
+              </div>
+              <div class="audience-card">
+                <div class="audience-header">
+                  <div class="audience-icon"><i class="ti ti-briefcase"></i></div>
+                  <span class="audience-title">Owners & Brokers — quieren control</span>
+                </div>
+                <div class="audience-needs">
+                  <div class="audience-need"><i class="ti ti-point"></i>Listar embarcaciones sin pagar hasta recibir reservas</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>IA que gestione consultas 24/7 sin intervención</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>Dashboard con ingresos, disponibilidad y reseñas</div>
+                  <div class="audience-need"><i class="ti ti-point"></i>Brokers: gestión de flota de múltiples clientes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project info card -->
+          <div class="project-info-card" style="position:sticky; top:72px;">
+            <div class="info-row">
+              <span class="info-label">Empresa</span>
+              <span class="info-value">Treyboat</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Rol</span>
+              <span class="info-value">Lead UX/UI Designer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Timeline</span>
+              <span class="info-value">5 meses (2025)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Plataforma</span>
+              <span class="info-value">Web responsive · Miami, FL</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Proceso</span>
+              <span class="info-value">Doble Diamante</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Herramientas</span>
+              <span class="info-value">Figma · FigJam · Maze · Hotjar</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Entregables</span>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-2);">
+                <span class="tag">Research report</span>
+                <span class="tag">Journey maps</span>
+                <span class="tag">IA del sitio</span>
+                <span class="tag">Wireframes</span>
+                <span class="tag">Prototipo HI-FI</span>
+                <span class="tag">Design system</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESEARCH ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Investigación</span>
+        <h2 class="cs-section-title">Dos lados del mercado, dos investigaciones distintas</h2>
+        <div class="cs-body">
+          <p>
+            Un marketplace requiere entender a fondo los dos lados de la ecuación antes de diseñar nada. Pasé cuatro semanas hablando con personas que habían intentado alquilar botes en Miami y con propietarios y brokers que operaban en el mercado actual. Las motivaciones, los miedos y los puntos de dolor eran completamente distintos.
+          </p>
+          <p>
+            Complementé las entrevistas con un análisis exhaustivo del mercado: GetMyBoat, Boatsetter y Click&Boat a nivel global, y relevé el comportamiento de búsqueda local en Google y redes sociales para entender cómo la gente realmente busca botes cuando no sabe que existe una plataforma para ello.
+          </p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-4); margin-top:var(--sp-8);">
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-message-circle" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Entrevistas — lado demanda</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">18 entrevistas con personas que habían alquilado o intentado alquilar un bote en Miami en los últimos 12 meses.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-anchor" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Entrevistas — lado oferta</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">11 entrevistas con propietarios de embarcaciones, capitanes y brokers de charter náutico en Miami y Fort Lauderdale.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-chart-bar" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Análisis competitivo</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Evaluación heurística de GetMyBoat, Boatsetter, Click&Boat y Viator. Benchmark de UX en Airbnb y Booking.com por flujos de reserva.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-forms" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Survey cuantitativo</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">110 respuestas de turistas y residentes de Miami sobre hábitos de reserva de actividades náuticas.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-device-mobile" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Análisis de comportamiento mobile</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Sesiones de Hotjar en la versión beta: heatmaps, session recordings y análisis de funnel de conversión.</div>
+          </div>
+          <div style="padding:var(--sp-5); background:var(--ep-surface); border:0.5px solid var(--ep-border); border-radius:var(--r-xl);">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--ep-accent-light);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-3);">
+              <i class="ti ti-map" style="color:var(--ep-accent);font-size:17px;"></i>
+            </div>
+            <div style="font-size:14px;font-weight:500;color:var(--ep-text);margin-bottom:var(--sp-2);">Journey maps duales</div>
+            <div style="font-size:13px;color:var(--ep-text2);line-height:1.5;">Mapas de experiencia para dos perfiles: Renter (turista en Miami, grupo de 10) y Owner/Broker (propietario con 3 embarcaciones).</div>
+          </div>
+        </div>
+
+        <div class="research-stats">
+          <div class="research-stat">
+            <span class="research-stat-value">29</span>
+            <span class="research-stat-label">Entrevistas totales</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">110</span>
+            <span class="research-stat-label">Respuestas survey</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">4</span>
+            <span class="research-stat-label">Competidores analizados</span>
+          </div>
+          <div class="research-stat">
+            <span class="research-stat-value">81%</span>
+            <span class="research-stat-label">Búsquedas desde mobile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KEY INSIGHTS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Hallazgos</span>
+        <h2 class="cs-section-title">Lo que el mercado no sabía sobre sí mismo</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          El research reveló patrones que nadie en el equipo de producto había anticipado. Estos cuatro insights cambiaron radicalmente las prioridades de diseño.
+        </p>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <span class="insight-number">01</span>
+            <span class="insight-title">La gente piensa en experiencias, no en tipos de bote</span>
+            <p class="insight-desc">
+              El 74% de los encuestados no sabía la diferencia entre un yate, un catamarán y un speedboat. Pero todos sabían exactamente qué querían hacer: "algo romántico para dos", "fiesta para 15 personas", "pesca sin capitán". La navegación por categorías de embarcación era una barrera invisible.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">02</span>
+            <span class="insight-title">Los precios ocultos destruyen la confianza</span>
+            <p class="insight-desc">
+              En el análisis de competidores, el 83% de los abandonos en el funnel ocurrían cuando el precio total aparecía — más alto de lo esperado por fees de servicio, combustible y capitán. La transparencia total de precios era el diferenciador más valorado en el research, por encima de la variedad o la facilidad de búsqueda.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">03</span>
+            <span class="insight-title">Los propietarios quieren listar, pero temen el trabajo</span>
+            <p class="insight-desc">
+              El 68% de los propietarios entrevistados había considerado listar su embarcación pero no lo había hecho por el tiempo que requería gestionar consultas, responder preguntas repetitivas y coordinar disponibilidad. La IA gestionando el 80% de las interacciones iniciales fue el argumento que desbloqueó la oferta.
+            </p>
+          </div>
+          <div class="insight-card">
+            <span class="insight-number">04</span>
+            <span class="insight-title">Los grupos grandes son el core del negocio</span>
+            <p class="insight-desc">
+              El 73% de las reservas históricas eran para grupos de 8 o más personas: cumpleaños, despedidas de soltera, eventos corporativos, salidas familiares. El diseño debía optimizarse para este caso de uso principal, no para el par romántico que domina el imaginario del sector.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROCESS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Proceso de diseño</span>
+        <h2 class="cs-section-title">Doble Diamante — dos públicos, un solo flujo</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7; margin-bottom:var(--sp-4);">
+          El mayor reto metodológico fue mantener los dos lados del marketplace en tensión durante todo el proceso: cada decisión que favorecía al renter debía evaluarse desde la perspectiva del owner, y viceversa.
+        </p>
+
+        <p class="phase-diamond-label">Diamante 1 — Descubrir el problema correcto</p>
+        <div class="process-phases">
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-eye"></i></div>
+            <span class="phase-name">Discover</span>
+            <p class="phase-desc">29 entrevistas, survey de 110 respuestas, análisis competitivo de 4 plataformas y sesiones de Hotjar sobre la beta.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-chart-dots"></i></div>
+            <span class="phase-name">Empathize</span>
+            <p class="phase-desc">Journey maps duales: Renter buscando bote para 15 personas, Owner con flota de 3 embarcaciones. Puntos de dolor y momentos de frustración identificados.</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-target"></i></div>
+            <span class="phase-name">Define</span>
+            <p class="phase-desc">Problem statement: "Renters no pueden reservar con confianza porque el mercado es opaco. Owners no listan porque gestionar demanda es costoso en tiempo."</p>
+          </div>
+          <div class="phase-card active">
+            <div class="phase-icon"><i class="ti ti-bulb"></i></div>
+            <span class="phase-name">Ideate</span>
+            <p class="phase-desc">Workshops de ideación con el equipo de producto. Exploración de navegación por experiencia vs. por tipo de bote, flujo de reserva express y modelo de listing con IA.</p>
+          </div>
+        </div>
+
+        <p class="phase-diamond-label">Diamante 2 — Ejecutar la solución correcta</p>
+        <div class="process-phases">
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-layout"></i></div>
+            <span class="phase-name">Prototype</span>
+            <p class="phase-desc">Wireframes de 4 flujos: home + búsqueda, ficha de bote + reserva, onboarding de owner y dashboard de broker. Prototipo navegable en Figma.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-users"></i></div>
+            <span class="phase-name">Test</span>
+            <p class="phase-desc">3 rondas de usability testing con Maze: 8 renters y 4 owners por ronda. Tareas definidas por flujo crítico: "reserva un bote para 12 personas el próximo sábado."</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-palette"></i></div>
+            <span class="phase-name">Design</span>
+            <p class="phase-desc">UI final en Figma. Sistema de diseño con tokens, componentes y variantes. Design language limpio y aspiracional — transmite confianza sin ser frío.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-icon"><i class="ti ti-rocket"></i></div>
+            <span class="phase-name">Deliver</span>
+            <p class="phase-desc">Handoff completo: especificaciones de componentes, comportamientos responsivos, estados de error y vacíos, y documentación de flujos críticos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 1: Discovery & AI Search ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Búsqueda y descubrimiento</span>
+        <h2 class="cs-section-title">Buscar como hablas, no como piensa un catálogo</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">Búsqueda con IA + navegación por experiencias</h3>
+          <p class="feature-desc">
+            El insight más poderoso del research fue que la gente piensa en experiencias, no en tipos de embarcación. La solución fue doble: una barra de búsqueda con IA que entiende lenguaje natural ("yate para 12 personas el sábado, máximo $2,000") y una navegación secundaria por tipo de bote para quienes ya saben lo que buscan. Ambas vías llevan al mismo resultado — el bote correcto — pero cada una habla el idioma del usuario.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Búsqueda en lenguaje natural con sugerencias contextuales</li>
+            <li><i class="ti ti-check"></i> Filtros rápidos: Instant Book, Captain included, tipo de bote</li>
+            <li><i class="ti ti-check"></i> Categorías de experiencia: cruceros al atardecer, despedidas, pesca</li>
+            <li><i class="ti ti-check"></i> Search bar con Location / Date / Duration / Guests — siempre visible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 2: Search Results & Filters ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Resultados y filtros</span>
+        <h2 class="cs-section-title">La decisión correcta, con la información correcta</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">Grid de botes con filtros que realmente ayudan</h3>
+          <p class="feature-desc">
+            Los resultados de búsqueda son el momento de mayor decisión. Diseñé un panel de filtros lateral que jerarquiza lo que más importa: tipo de embarcación, capacidad y features clave (Instant Book, Captain included). Las cards de bote muestran precio/hora con claridad, badges de verificación PRO, rating y capacidad máxima — todo lo necesario para comparar sin entrar a cada ficha.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Filtros persistentes en sidebar (desktop) / bottom sheet (mobile)</li>
+            <li><i class="ti ti-check"></i> Badge "Instant booking" como trust signal primario</li>
+            <li><i class="ti ti-check"></i> Rating y reviews visibles en la card, sin entrar al detalle</li>
+            <li><i class="ti ti-check"></i> Precio/hora claro, sin fees ocultos — transparencia total desde el listado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLUTION 3: Owner & Experiences ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">La solución — Oferta y experiencias curadas</span>
+        <h2 class="cs-section-title">Dos portales en una misma plataforma</h2>
+
+        <div class="feature-text" style="max-width:700px;">
+          <h3 class="feature-title">Experiencias curadas + portal para owners y brokers</h3>
+          <p class="feature-desc">
+            Además del marketplace estándar, diseñé dos capas adicionales: las experiencias curadas (paquetes de sunset cruise, despedidas de soltera y fiestas privadas con itinerario definido) y el portal de owners y brokers, con su propio flujo de onboarding, dashboard y gestión de listados. La IA gestiona el 80% de las consultas iniciales para que los propietarios no tengan que estar disponibles 24/7.
+          </p>
+          <ul class="feature-list">
+            <li><i class="ti ti-check"></i> Sección de experiencias con paquetes cerrados y precio todo incluido</li>
+            <li><i class="ti ti-check"></i> Portal "For brokers" con gestión de flota y comisiones</li>
+            <li><i class="ti ti-check"></i> Onboarding de owner en menos de 10 minutos, sin subir documentos</li>
+            <li><i class="ti ti-check"></i> IA que responde consultas y cotizaciones automáticamente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ITERACIONES ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Iteraciones</span>
+        <h2 class="cs-section-title">Tres decisiones que cambiaron el producto</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          Las 3 rondas de testing con Maze revelaron problemas que no habíamos anticipado en los wireframes. Estas iteraciones fueron las más impactantes en la conversión final.
+        </p>
+
+        <div class="iteration-grid">
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 01 — Búsqueda principal</span>
+            <span class="iter-title">El formulario clásico confundía en mobile</span>
+            <p class="iter-problem">
+              V1 presentaba la búsqueda como un formulario de 4 campos (Ubicación, Fecha, Duración, Huéspedes) en la parte superior. En mobile, el 61% de los usuarios omitía el campo "Duración" porque no entendían qué unidad usar (¿horas? ¿días?). Tasa de búsqueda completada: 38%.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: la IA search pasó a ser el input principal — una sola caja de texto con placeholder contextual. El formulario tradicional se movió debajo como opción secundaria con labels más claros. Tasa de búsqueda completada: 79%. La fricción cognitiva desapareció.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 02 — Cards de botes</span>
+            <span class="iter-title">Los usuarios no confiaban en el precio/hora</span>
+            <p class="iter-problem">
+              V1 mostraba solo el precio por hora en la card (ej. $300/hr). En testing, el 70% de los usuarios expresó desconfianza: "¿eso incluye el capitán? ¿el combustible? ¿hay fees?" El precio aislado generaba más ansiedad que claridad.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: se añadió un micro-texto bajo el precio: "No hidden fees · Captain optional". Y en la ficha de detalle, un desglose completo del total antes de confirmar. La pregunta sobre precios en las sesiones de testing desapareció completamente en la ronda 3.
+            </p>
+          </div>
+
+          <div class="iteration-card">
+            <span class="iter-version">Iteración 03 — Onboarding de propietario</span>
+            <span class="iter-title">El proceso de listado se sentía como burocracia</span>
+            <p class="iter-problem">
+              V1 pedía documentos de la embarcación, seguro, y licencia del capitán antes de completar el perfil. Los propietarios abandonaban en el paso 3 de 8. Tasa de completado: 29%.
+            </p>
+            <div class="iter-arrow">↓</div>
+            <p class="iter-solution">
+              V2: flujo rediseñado con "soft launch" — el propietario puede publicar su bote con información básica (fotos, descripción, precio) y completar los documentos legales después. El listado aparece como "pending verification" pero ya es visible. Tasa de completado: 81%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESULTADOS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Resultados e impacto</span>
+        <h2 class="cs-section-title">Un mercado que antes no existía digitalmente</h2>
+        <p style="font-size:15px; color:var(--ep-text2); max-width:600px; line-height:1.7;">
+          Métricas medidas a los 90 días del lanzamiento, comparando con los benchmarks de la versión beta y el promedio del sector (GetMyBoat y Boatsetter).
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card highlight">
+            <div class="result-value">+41%</div>
+            <div class="result-metric">Conversión búsqueda → reserva</div>
+            <div class="result-context">Vs. 18% del promedio del sector. La transparencia de precios y el Instant Book fueron los factores determinantes.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">−52%</div>
+            <div class="result-metric">Tiempo promedio de reserva</div>
+            <div class="result-context">De 14 minutos a 6.7 minutos desde la primera búsqueda hasta la confirmación de pago.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">+67%</div>
+            <div class="result-metric">Listados completados por owners</div>
+            <div class="result-context">El flujo de "soft launch" desbloqueó la oferta. Los propietarios publicaban en minutos, no en horas.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">200+</div>
+            <div class="result-metric">Botes listados en los primeros 3 meses</div>
+            <div class="result-context">El objetivo inicial era 80. El diseño del onboarding de owners superó todas las proyecciones.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-value">72</div>
+            <div class="result-metric">NPS de renters</div>
+            <div class="result-context">Promedio del sector: 45. La diferencia más mencionada en el survey post-reserva: "todo el precio claro desde el principio."</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="result-value">+28%</div>
+            <div class="result-metric">Reservas repetidas en 90 días</div>
+            <div class="result-context">Clientes que reservaron más de una vez. La experiencia post-reserva y las notificaciones de disponibilidad fueron clave.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEARNINGS ── -->
+    <div class="container">
+      <div class="cs-section">
+        <span class="cs-section-label">Aprendizajes</span>
+        <h2 class="cs-section-title">Diseñar para dos es más difícil que diseñar para muchos</h2>
+        <div class="cs-body">
+          <p>
+            En un marketplace de dos lados, cada decisión de diseño tiene dos consecuencias. Si simplifico el proceso de reserva para el renter, ¿estoy quitando información que el owner necesita que el cliente vea antes de comprometerse? Si doy más control al propietario sobre su listado, ¿estoy añadiendo complejidad que aleja al renter?
+          </p>
+          <p>
+            El mayor aprendizaje fue mantener esa tensión de manera explícita durante todo el proceso — no resolverla, sino diseñar con ella. Cada decisión se evaluó desde los dos lados del mercado, y cuando había un conflicto real, era el equipo de producto quien tomaba la decisión estratégica sobre qué lado priorizar en esa versión.
+          </p>
+          <p>
+            El segundo aprendizaje: la confianza se diseña, no se asume. En un mercado nuevo donde la gente está entregando cientos de dólares por algo que todavía no ha visto en persona, cada elemento de UI — el badge de verificación, el precio sin asteriscos, las fotos reales — es una promesa. Diseñar esa promesa de manera consistente fue el trabajo más importante del proyecto.
+          </p>
+        </div>
+
+        <div class="cs-quote" style="max-width:600px; margin-top:var(--sp-8);">
+          <p>"Encontré el bote, vi el precio total, hice la reserva. Ni una sola llamada. Eso no había pasado antes en Miami."</p>
+          <cite>— Usuario, 3 semanas después del lanzamiento</cite>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Next case -->
+  <section class="case-next-section" aria-label="Siguiente caso de estudio">
+    <div class="container">
+      <div class="next-case-card">
+        <div>
+          <span class="section-label">Next case study</span>
+          <h3 style="font-family:var(--f-display); font-size:22px; font-weight:400; color:var(--ep-text); margin-top:var(--sp-2);">
+            Treyton — Hablas, él trabaja — el asistente digital del autónomo
+          </h3>
+          <p style="font-size:13px; color:var(--ep-text2); margin-top:var(--sp-2);">Treyton</p>
+        </div>
+        <a href="case-03.html" class="btn btn-primary">
+          View case study <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">© 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.</p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="../js/lang.js"></script>
+  <script>
+  (function () {
+    var slides = document.querySelectorAll('.cs-slide');
+    var total = slides.length;
+    var current = 0;
+    var track = document.getElementById('csTrack');
+    var prevBtn = document.getElementById('csPrev');
+    var nextBtn = document.getElementById('csNext');
+    var dotsWrap = document.getElementById('csDots');
+    var counter = document.getElementById('csCounter');
+
+    for (var i = 0; i < total; i++) {
+      var d = document.createElement('button');
+      d.className = 'cs-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Pantalla ' + (i + 1));
+      d.dataset.idx = i;
+      dotsWrap.appendChild(d);
+    }
+
+    function go(n) {
+      current = (n + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      counter.textContent = (current + 1) + ' / ' + total;
+      dotsWrap.querySelectorAll('.cs-dot').forEach(function (d, i) {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    prevBtn.addEventListener('click', function () { go(current - 1); resetAutoplay(); });
+    nextBtn.addEventListener('click', function () { go(current + 1); resetAutoplay(); });
+    dotsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cs-dot');
+      if (btn) { go(parseInt(btn.dataset.idx)); resetAutoplay(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(current - 1); resetAutoplay(); }
+      if (e.key === 'ArrowRight') { go(current + 1); resetAutoplay(); }
+    });
+
+    var touchStartX = 0;
+    track.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      var diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { go(current + (diff > 0 ? 1 : -1)); resetAutoplay(); }
+    });
+
+    var autoplayInterval;
+    function startAutoplay() { autoplayInterval = setInterval(function () { go(current + 1); }, 4000); }
+    function resetAutoplay() { clearInterval(autoplayInterval); startAutoplay(); }
+    startAutoplay();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon — Erismar Pimentel</title>
+  <meta name="description" content="Case study coming soon. Erismar Pimentel — UX/UI Designer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Erismar Pimentel — inicio">
+        Erismar<span class="dot">.</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="../index.html#work" class="nav-link active" data-i18n="nav-work">Work</a>
+        <a href="../index.html#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="../about.html" class="nav-link" data-i18n="nav-about">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+        <a href="../index.html#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Coming soon hero -->
+    <section style="min-height: calc(100vh - 56px - 57px); display: flex; align-items: center; padding: var(--sp-24) 0;" aria-labelledby="cs-heading">
+      <div class="container" style="text-align: center;">
+        <div style="width: 72px; height: 72px; border-radius: 50%; background: var(--ep-tag-bg); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--sp-8);">
+          <i class="ti ti-lock" style="font-size: 28px; color: var(--ep-text3);"></i>
+        </div>
+        <span class="section-label" style="display: block; margin-bottom: var(--sp-3);" data-i18n="coming-label">In progress</span>
+        <h1 id="cs-heading" style="font-family: var(--f-display); font-size: clamp(28px, 4vw, 44px); font-weight: 400; line-height: 1.2; color: var(--ep-text); margin-bottom: var(--sp-5);">
+          This case study is being documented
+        </h1>
+        <p style="font-size: 15px; color: var(--ep-text2); max-width: 400px; margin: 0 auto var(--sp-10); line-height: 1.7;">
+          Erismar is currently writing up this project. Check back soon — or get in touch to hear about it directly.
+        </p>
+        <div style="display: flex; gap: var(--sp-4); justify-content: center; flex-wrap: wrap;">
+          <a href="../index.html#work" class="btn btn-primary">
+            <i class="ti ti-arrow-left" aria-hidden="true"></i>
+            Back to work
+          </a>
+          <a href="../index.html#contact" class="btn btn-ghost">
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">
+        © 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.
+      </p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="../js/lang.js"></script>
+</body>
+</html>

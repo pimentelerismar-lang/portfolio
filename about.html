@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Erismar Pimentel</title>
+  <meta name="description" content="UX/UI Designer with 3 years of experience. About Erismar Pimentel." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="ep-nav" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Erismar Pimentel — inicio">
+        Erismar<span class="dot">.</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html#work" class="nav-link" data-i18n="nav-work">Work</a>
+        <a href="index.html#process" class="nav-link" data-i18n="nav-process">Process</a>
+        <a href="about.html" class="nav-link active" data-i18n="nav-about">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="theme-toggle" aria-label="Alternar modo oscuro" aria-pressed="false">
+          <span class="theme-knob"></span>
+        </button>
+        <a href="index.html#contact" class="btn btn-contact" data-i18n="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- About Hero -->
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div class="container">
+        <a href="index.html" class="case-back">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i>
+          Home
+        </a>
+        <span class="section-label" data-i18n="about-label">About me</span>
+        <h1 id="about-heading" class="section-title" data-i18n="about-title" style="margin-top: var(--sp-3);">
+          Designer who <em>thinks in systems</em>
+        </h1>
+      </div>
+    </section>
+
+    <!-- About content -->
+    <section class="ep-section" aria-label="Información sobre Erismar">
+      <div class="container">
+        <div class="about-grid">
+
+          <!-- Bio -->
+          <div>
+            <div class="about-bio">
+              <p data-i18n="about-bio-1">
+                I'm Erismar Pimentel, a UX/UI Designer with 3 years of experience building digital products for SaaS companies. I've worked at Savia and Berger Levarult — two companies that later merged — where I led design initiatives that improved usability, consistency and user satisfaction.
+              </p>
+              <p data-i18n="about-bio-2">
+                My work spans the full design lifecycle: from generative research and usability testing to design systems and final handoff. I care deeply about the why behind every decision, and I believe great design is invisible — it just feels right.
+              </p>
+              <p data-i18n="about-bio-3">
+                I'm currently open to new opportunities. If you're building a product that needs thoughtful, user-centred design, let's talk.
+              </p>
+            </div>
+
+            <!-- Contact row -->
+            <div style="margin-top: var(--sp-10); display: flex; flex-wrap: wrap; gap: var(--sp-3);">
+              <a href="mailto:pimentelerismar@gmail.com" class="email-chip" style="font-size:13px;">
+                <span class="email-chip-icon"><i class="ti ti-mail"></i></span>
+                pimentelerismar@gmail.com
+              </a>
+              <a href="#" class="social-pill">
+                <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+                LinkedIn
+              </a>
+              <a href="#" class="social-pill">
+                <i class="ti ti-brand-behance" aria-hidden="true"></i>
+                Behance
+              </a>
+            </div>
+          </div>
+
+          <!-- Sidebar facts -->
+          <aside class="about-sidebar">
+            <div class="about-fact-group">
+              <span class="about-fact-label" data-i18n="about-role-label">Role</span>
+              <span class="about-fact-value" data-i18n="about-role-value">UX/UI Designer</span>
+            </div>
+            <div class="about-fact-group">
+              <span class="about-fact-label" data-i18n="about-exp-label">Experience</span>
+              <span class="about-fact-value" data-i18n="about-exp-value">3 years</span>
+            </div>
+            <div class="about-fact-group">
+              <span class="about-fact-label" data-i18n="about-co-label">Companies</span>
+              <span class="about-fact-value" data-i18n="about-co-value">Savia · Berger Levarult</span>
+            </div>
+            <div class="about-fact-group">
+              <span class="about-fact-label" data-i18n="about-spec-label">Speciality</span>
+              <span class="about-fact-value" data-i18n="about-spec-value">SaaS products &amp; scalable applications</span>
+            </div>
+            <div class="about-fact-group">
+              <span class="about-fact-label" data-i18n="about-skills-label">Skills</span>
+              <div class="about-skills-grid" style="margin-top: var(--sp-2);">
+                <span class="tag">UX Research</span>
+                <span class="tag">UI Design</span>
+                <span class="tag">Usability Testing</span>
+                <span class="tag">Design Systems</span>
+                <span class="tag">Wireframing</span>
+                <span class="tag">Prototyping</span>
+                <span class="tag">Information Architecture</span>
+                <span class="tag">Product Strategy</span>
+                <span class="tag">Figma</span>
+                <span class="tag">FigJam</span>
+                <span class="tag">Notion</span>
+                <span class="tag">Jira</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsibilities section -->
+    <section class="ep-process" aria-labelledby="responsibilities-heading">
+      <div class="container">
+        <span class="section-label" style="margin-bottom: var(--sp-3); display:block;">What I do</span>
+        <h2 id="responsibilities-heading" class="section-title" style="margin-bottom: var(--sp-10);">
+          My <em>responsibilities</em>
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6);">
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+            <span class="process-step-name">User Research</span>
+            <span class="process-step-desc" style="max-width: none;">Usability tests, interviews and key metrics analysis to understand real user needs.</span>
+          </div>
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-components" aria-hidden="true"></i></div>
+            <span class="process-step-name">Design Systems</span>
+            <span class="process-step-desc" style="max-width: none;">Building scalable component libraries and documentation for cross-functional teams.</span>
+          </div>
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+            <span class="process-step-name">Interface Design</span>
+            <span class="process-step-desc" style="max-width: none;">High-fidelity UI aligned with user needs, business goals and brand identity.</span>
+          </div>
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-share" aria-hidden="true"></i></div>
+            <span class="process-step-name">Cross-team Collaboration</span>
+            <span class="process-step-desc" style="max-width: none;">Working with product, engineering and stakeholders to align design with strategy.</span>
+          </div>
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-cursor-text" aria-hidden="true"></i></div>
+            <span class="process-step-name">Prototyping</span>
+            <span class="process-step-desc" style="max-width: none;">Interactive prototypes for testing and validation before engineering handoff.</span>
+          </div>
+
+          <div class="process-step" style="align-items: flex-start; text-align: left;">
+            <div class="process-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+            <span class="process-step-name">Impact Metrics</span>
+            <span class="process-step-desc" style="max-width: none;">Measuring design outcomes through KPIs and iterating based on real data.</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="ep-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy" data-i18n="footer-copy">
+        © 2026 <span class="accent">Erismar Pimentel</span>. Designed with intention.
+      </p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+        <i class="ti ti-arrow-up" aria-hidden="true"></i>
+        <span data-i18n="footer-top">Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="js/lang.js"></script>
+</body>
+</html>
